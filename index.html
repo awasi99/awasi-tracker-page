@@ -13,49 +13,97 @@
 <style>
   button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
   :root{
-    --bg:#eef3f7; --surface:#ffffff; --surface2:#eaf2f8; --ink:#0b1f2e; --muted:#527084;
-    --line:#d3e1ec; --brand:#0d75b4; --brand-deep:#063a5e; --brand-dark:#04263f; --accent:#2ea8e6; --cyan:#39c2d7;
-    --done:#0a7a5c; --done-bg:#dff5ec; --prog:#9a6a0a; --prog-bg:#fdf0cd; --todo:#64798a; --todo-bg:#e8eff4;
-    --ring-track:#dde9f2; --gold:#e9b949;
-    --shadow:0 1px 2px rgba(6,58,94,.06),0 12px 32px rgba(6,58,94,.10);
-    --shadow-lg:0 24px 60px rgba(4,38,63,.22);
+    --bg:#f1f5f9; --surface:#ffffff; --surface2:#f8fafc; --ink:#0f172a; --muted:#64748b;
+    --line:#e2e8f0; --brand:#0d75b4; --brand-deep:#063a5e; --brand-dark:#04263f; --accent:#2ea8e6; --cyan:#39c2d7;
+    --done:#0a7a5c; --done-bg:#dcfce7; --prog:#92400e; --prog-bg:#fef3c7; --todo:#64748b; --todo-bg:#f1f5f9;
+    --ring-track:#e2e8f0; --gold:#e9b949;
+    --shadow:0 1px 2px rgba(15,23,42,.05),0 4px 16px rgba(15,23,42,.06);
+    --shadow-lg:0 10px 30px rgba(15,23,42,.14);
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#07131d; --surface:#101f2c; --surface2:#162a3a; --ink:#edf5fb; --muted:#9db4c2;
+      --bg:#0a1622; --surface:#101f2c; --surface2:#162a3a; --ink:#edf5fb; --muted:#9db4c2;
       --line:#223a4d; --brand:#4db2e8; --accent:#7cc4ee; --ring-track:#1d3345;
       --done:#3ecf9e; --done-bg:#0f352a; --prog:#e8b84b; --prog-bg:#382e10; --todo:#93a9b6; --todo-bg:#1a2b38;
-      --shadow:0 12px 32px rgba(0,0,0,.35); --shadow-lg:0 24px 60px rgba(0,0,0,.5);
+      --shadow:0 4px 16px rgba(0,0,0,.35); --shadow-lg:0 12px 32px rgba(0,0,0,.5);
     }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.65;overflow-x:hidden}
   .wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
+  .card,.overview,.my-panel,section{scroll-margin-top:74px}
 
-  /* ============ HERO ============ */
-  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#04263f 0%,#063a5e 42%,#0d75b4 100%);color:#fff;margin:0 -16px;padding:30px 20px 84px;border-radius:0 0 32px 32px}
+  /* ============ TOPBAR (sticky dashboard header) ============ */
+  .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;background:var(--surface);border-bottom:1px solid var(--line);height:58px;padding:0 16px;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+  .nav-toggle{display:none;width:40px;height:40px;min-height:40px;border:1px solid var(--line);background:var(--surface2);color:var(--brand);border-radius:10px;font-size:1.15rem;cursor:pointer;place-items:center;padding:0;flex:0 0 auto}
+  .nav-toggle:hover{border-color:var(--brand)}
+  .topbar-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+  .topbar-logo{flex:0 0 auto;background:linear-gradient(135deg,#063a5e,#0d75b4);color:#fff;font-weight:800;border-radius:10px;padding:6px 12px;font-size:.95rem;box-shadow:0 4px 12px rgba(13,117,180,.35)}
+  .topbar-title{font-weight:800;font-size:1.02rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar-title small{display:block;color:var(--muted);font-weight:600;font-size:.76rem}
+  .topbar-actions{margin-inline-start:auto;display:flex;gap:8px;flex:0 0 auto}
+  .topbar-dl{background:var(--brand);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap;box-shadow:0 4px 12px rgba(13,117,180,.3)}
+  .topbar-dl:hover{background:var(--brand-deep)}
+
+  /* ============ DASHBOARD SHELL + SIDEBAR ============ */
+  .shell{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto}
+  .sidebar{position:sticky;top:58px;flex:0 0 264px;width:264px;height:calc(100vh - 58px);height:calc(100dvh - 58px);overflow-y:auto;background:linear-gradient(180deg,#04263f 0%,#063a5e 100%);color:#dbeafe;padding:18px 14px 22px;display:flex;flex-direction:column;z-index:40}
+  .side-head{padding:2px 8px 14px;border-bottom:1px solid rgba(255,255,255,.14)}
+  .side-logo{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:800;border-radius:10px;padding:5px 12px;font-size:1rem}
+  .side-sub{display:block;color:#9db4c2;font-size:.8rem;margin-top:7px;font-weight:600}
+  .side-label{font-size:.74rem;font-weight:800;letter-spacing:.05em;color:#7cc4ee;margin:18px 8px 8px}
+  .side-nav{display:flex;flex-direction:column;gap:2px}
+  .side-link{display:block;color:#e2e8f0;text-decoration:none;border-radius:10px;padding:9px 12px;font-size:.92rem;font-weight:600}
+  .side-link:hover{background:rgba(255,255,255,.08);color:#fff}
+  .side-link .sl-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .side-link .sl-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .side-link .sl-pct{color:#7cc4ee;font-weight:800;font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .side-link .sl-count{display:block;color:#9db4c2;font-size:.76rem;font-weight:600;margin-top:1px}
+  .side-link .sl-bar{display:block;height:5px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:7px}
+  .side-link .sl-bar i{display:block;height:100%;background:linear-gradient(90deg,#39c2d7,#e9b949);border-radius:99px}
+  .side-link .sl-bar i.zero{background:rgba(255,255,255,.25)}
+  .side-foot{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);color:#9db4c2;font-size:.8rem;text-align:center;font-weight:600}
+  .side-backdrop{display:none}
+  .shell-main{flex:1;min-width:0}
+
+  /* ============ HERO (compact page header) ============ */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#04263f 0%,#063a5e 42%,#0d75b4 100%);color:#fff;margin:0 -16px;padding:26px 20px 64px;border-radius:0 0 24px 24px}
   .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:22px 22px;opacity:.35;pointer-events:none}
   .hero::after{content:"";position:absolute;width:560px;height:560px;border:1.5px solid rgba(255,255,255,.14);border-radius:50%;top:-300px;inset-inline-start:-140px;box-shadow:0 0 0 60px rgba(255,255,255,.04),0 0 0 130px rgba(255,255,255,.03);pointer-events:none}
   .hero-in{position:relative;z-index:1;max-width:1080px;margin:0 auto}
   .hero-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-  .emblem{width:96px;height:96px;flex:0 0 auto;border-radius:24px;overflow:hidden;background:#0d75b4;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 0 7px rgba(57,194,215,.45),0 18px 36px rgba(0,0,0,.35)}
+  .emblem{width:88px;height:88px;flex:0 0 auto;border-radius:22px;overflow:hidden;background:#0d75b4;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 0 7px rgba(57,194,215,.45),0 18px 36px rgba(0,0,0,.35)}
   .emblem img{width:100%;height:100%;display:block;object-fit:cover}
   .live{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:700}
   .live i{width:8px;height:8px;border-radius:50%;background:#3ee6a8}
-  .hero h1{font-size:2.15rem;line-height:1.3;margin:8px 0 2px;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
-  .hero .sub{margin:0;color:#cfe8f7;font-size:1.02rem}
+  .hero h1{font-size:2rem;line-height:1.3;margin:8px 0 2px;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+  .hero .sub{margin:0;color:#cfe8f7;font-size:1rem}
   .hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
   .hero-meta span,.hero-meta a{background:rgba(4,30,50,.38);border:1px solid rgba(255,255,255,.22);color:#eaf6fd;border-radius:10px;padding:7px 13px;font-size:.86rem;text-decoration:none;font-weight:600}
   .hero-meta a{background:#fff;color:#063a5e;border-color:#fff}
   .hero-meta a:hover{background:#dff2fd}
-  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
-  .hstat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);backdrop-filter:blur(8px);border-radius:16px;padding:12px 14px}
-  .hstat b{display:block;font-size:1.65rem;line-height:1.15;font-variant-numeric:tabular-nums}
-  .hstat span{font-size:.83rem;color:#cfe8f7}
+
+  /* ============ KPI STAT CARDS ============ */
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+  .kpi-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 16px 22px;display:flex;gap:12px;overflow:hidden}
+  .kpi-card::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--brand),var(--cyan))}
+  .kpi-card.kpi-mine::before{background:linear-gradient(180deg,var(--done),#2fbf8f)}
+  .kpi-card.kpi-main::before{background:linear-gradient(180deg,var(--brand-deep),var(--brand))}
+  .kpi-ic{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;font-size:1.35rem}
+  .kpi-ic.gold{background:var(--prog-bg)}
+  .kpi-ic.green{background:var(--done-bg)}
+  .kpi-body{min-width:0}
+  .kpi-val{display:block;font-size:1.7rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+  .kpi-label{display:block;font-weight:700;font-size:.92rem;line-height:1.35}
+  .kpi-sub{display:block;color:var(--muted);font-size:.83rem;line-height:1.45}
+  .kpi-sub b{color:var(--ink)}
+  .kpi-foot{position:absolute;bottom:0;inset-inline:0;height:5px;background:var(--ring-track)}
+  .kpi-foot i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-deep),var(--brand),var(--cyan));transition:width .7s cubic-bezier(.22,1,.36,1)}
+  .kpi-mine .kpi-foot i{background:linear-gradient(90deg,var(--done),#2fbf8f)}
 
   /* ============ OVERVIEW ============ */
-  .overview{position:relative;z-index:2;margin-top:-56px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-lg);padding:24px;display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:center}
+  .overview{position:relative;z-index:2;margin-top:-40px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);padding:22px;display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:center}
   .ring-box{text-align:center}
   .ring-wrap{position:relative;width:168px;height:168px;margin:0 auto;flex:0 0 auto}
   .ring-wrap svg{display:block;transform:rotate(-90deg);filter:drop-shadow(0 8px 16px rgba(13,117,180,.28))}
@@ -73,8 +121,8 @@
   .overview-note{grid-column:1/-1;color:var(--muted);font-size:.88rem;border-top:1px dashed var(--line);padding-top:12px;margin:0}
 
   /* ============ CONTROLS ============ */
-  .controls{position:sticky;top:10px;z-index:5;margin-top:22px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px}
-  .controls input[type="search"]{flex:1 1 210px;padding:9px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem}
+  .controls{position:sticky;top:68px;z-index:30;margin-top:22px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px}
+  .controls input[type="search"]{flex:1 1 210px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem}
   .controls input[type="search"]:focus{outline:2px solid var(--brand);outline-offset:1px}
   .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 17px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
   .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(13,117,180,.35)}
@@ -85,10 +133,10 @@
 
   /* ============ CARDS ============ */
   .grid{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:16px;align-items:start}
-  .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px 18px 16px;display:flex;flex-direction:column;gap:11px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
-  .card::before{content:"";position:absolute;top:0;inset-inline:0;height:5px;background:linear-gradient(90deg,var(--brand),var(--cyan))}
+  .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px 18px 16px;display:flex;flex-direction:column;gap:11px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+  .card::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,var(--brand),var(--cyan))}
   .card.is-zero::before{background:var(--ring-track)}
-  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
   .card.hidden{display:none}
   .card-top{display:flex;gap:14px;align-items:center}
   .mini{position:relative;flex:0 0 auto;width:74px;height:74px}
@@ -99,7 +147,7 @@
   .card .en{color:var(--muted);font-size:.83rem;margin:1px 0 0}
   .subj-ic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--surface2);color:var(--brand);vertical-align:-9px;margin-inline-end:7px}
   .subj-ic svg{width:18px;height:18px}
-  .bar{height:11px;border-radius:99px;background:var(--ring-track);overflow:hidden}
+  .bar{height:10px;border-radius:99px;background:var(--ring-track);overflow:hidden}
   .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-deep),var(--brand),var(--cyan));border-radius:99px;transition:width 1s cubic-bezier(.22,1,.36,1);position:relative}
   .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);background-size:200% 100%;animation:shine 2.8s linear infinite}
   @keyframes shine{from{background-position:180% 0}to{background-position:-80% 0}}
@@ -110,7 +158,7 @@
   .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
   .badge.prog{background:var(--prog-bg);color:var(--prog)} .badge.todo{background:var(--todo-bg);color:var(--todo)} .badge.done{background:var(--done-bg);color:var(--done)}
   .top-badge{position:absolute;top:14px;inset-inline-end:14px;background:linear-gradient(135deg,#b57f06,var(--gold));color:#2b1e00;font-size:.74rem;font-weight:800;border-radius:999px;padding:3px 10px;box-shadow:0 6px 14px rgba(233,185,73,.4)}
-  .toggle{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font:inherit;font-size:.93rem;font-weight:700;color:var(--brand);cursor:pointer}
+  .toggle{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:inherit;font-size:.93rem;font-weight:700;color:var(--brand);cursor:pointer}
   .toggle:hover{border-color:var(--brand)}
   .toggle .chev{transition:transform .25s ease;font-size:.85rem}
   .card.open .toggle .chev{transform:rotate(180deg)}
@@ -121,7 +169,7 @@
   @media (prefers-color-scheme: dark){.dchip[aria-pressed="true"]{color:#07131d}}
   .dsec{margin:12px 0 2px;font-size:.92rem}
   .topics{list-style:none;margin:9px 0 2px;padding:0;display:grid;gap:8px}
-  .topics li{display:flex;gap:9px;align-items:flex-start;background:var(--surface2);border-radius:11px;padding:9px 11px;font-size:.92rem}
+  .topics li{display:flex;gap:9px;align-items:flex-start;background:var(--surface2);border-radius:10px;padding:9px 11px;font-size:.92rem}
   .topics .ic{flex:0 0 auto;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800;margin-top:2px}
   .ic.ok{background:var(--done);color:#fff}.ic.go{background:var(--prog-bg);color:var(--prog)}.ic.no{background:var(--todo-bg);color:var(--todo)}
   .topics .tmain{flex:1;min-width:0}
@@ -142,7 +190,7 @@
   .sem-row.en{grid-template-columns:108px 1fr 40px}
   .sem-note{grid-column:1/-1;color:var(--muted);font-size:.8rem;margin:0}
   .chapters{display:grid;gap:10px;margin-top:2px}
-  .chapter{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+  .chapter{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
   .chap-head{display:flex;align-items:center;gap:10px;width:100%;background:var(--surface2);border:0;padding:11px 13px;font:inherit;cursor:pointer;text-align:start;color:var(--ink)}
   .chap-head:hover{border-color:var(--brand)}
   .chap-head .ct{flex:1;min-width:0}
@@ -159,7 +207,7 @@
   .no-results{display:none;background:var(--surface);border:1.5px dashed var(--line);border-radius:16px;padding:26px;text-align:center;color:var(--muted);margin-top:16px;font-weight:600}
 
   /* ============ MY PERSONAL PROGRESS ============ */
-  .my-panel{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px}
+  .my-panel{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
   .my-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
   .my-head h2{margin:0;font-size:1.3rem}
   .my-sub{margin:4px 0 0;color:var(--muted);max-width:660px}
@@ -180,7 +228,7 @@
   .my-name input{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;min-width:min(230px,100%)}
   .my-name input:focus{outline:2px solid var(--brand);outline-offset:1px}
   .my-btns{display:flex;gap:8px;flex-wrap:wrap}
-  .my-btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:11px;padding:8px 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+  .my-btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
   .my-btn:hover{border-color:var(--brand)}
   .my-btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
   @media (prefers-color-scheme: dark){.my-btn.primary{color:#07131d}}
@@ -204,26 +252,36 @@
   .timeline{list-style:none;margin:16px 0 0;padding:0;position:relative;display:grid;gap:12px}
   .timeline::before{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:27px;width:3px;border-radius:99px;background:linear-gradient(180deg,var(--brand),var(--cyan),var(--ring-track))}
   .timeline li{position:relative;display:flex;gap:16px;align-items:flex-start;padding-inline-start:0}
-  .tdot{flex:0 0 auto;width:56px;height:56px;border-radius:18px;background:var(--surface);border:2px solid var(--brand);color:var(--brand);display:grid;place-items:center;text-align:center;line-height:1.15;z-index:1;box-shadow:var(--shadow)}
+  .tdot{flex:0 0 auto;width:56px;height:56px;border-radius:16px;background:var(--surface);border:2px solid var(--brand);color:var(--brand);display:grid;place-items:center;text-align:center;line-height:1.15;z-index:1;box-shadow:var(--shadow)}
   .tdot b{display:block;font-size:1.08rem}
   .tdot span{font-size:.68rem;color:var(--muted);font-weight:700}
-  .tcard{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px 16px}
+  .tcard{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 16px}
   .tcard p{margin:0;font-weight:700;overflow-wrap:anywhere}
   .tcard small{color:var(--muted);display:block;margin-top:2px}
 
-  footer{margin-top:38px;background:var(--brand-dark);color:#cfe8f7;border-radius:20px;padding:20px 22px;display:grid;gap:7px;font-size:.9rem}
+  footer{margin-top:38px;background:var(--brand-dark);color:#cfe8f7;border-radius:16px;padding:20px 22px;display:grid;gap:7px;font-size:.9rem}
   footer b{color:#fff}
   footer .sig{border-top:1px solid rgba(255,255,255,.16);padding-top:10px}
 
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
   .reveal.in{opacity:1;transform:none}
+  @media (max-width:1100px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:900px){
+    .nav-toggle{display:grid}
+    .sidebar{position:fixed;top:58px;bottom:0;inset-inline-start:0;height:auto;transform:translateX(102%);transition:transform .3s ease;box-shadow:-12px 0 40px rgba(4,38,63,.35);z-index:60}
+    body.side-open .sidebar{transform:none}
+    .side-backdrop{display:block;position:fixed;inset:58px 0 0 0;background:rgba(4,38,63,.5);z-index:55;opacity:0;pointer-events:none;transition:opacity .3s ease}
+    body.side-open .side-backdrop{opacity:1;pointer-events:auto}
+    .topbar-title small{display:none}
+  }
   @media (max-width:760px){
-    .hero{padding-bottom:76px}.hero h1{font-size:1.62rem}
-    .hero-stats{grid-template-columns:repeat(2,1fr)}
-    .overview{grid-template-columns:1fr;justify-items:center;text-align:center;margin-top:-48px}
+    .hero{padding-bottom:60px}.hero h1{font-size:1.62rem}
+    .overview{grid-template-columns:1fr;justify-items:center;text-align:center;margin-top:-36px}
     .rank-row{grid-template-columns:96px 1fr 40px;width:100%;text-align:start}
     .grid{grid-template-columns:1fr}
-    .controls{top:6px}
+    .controls{top:64px}
     .my-panel{padding:18px 14px}
     .my-stats{grid-template-columns:1fr;gap:10px}
     .my-big{text-align:start}
@@ -232,15 +290,17 @@
     .my-btns{flex:1 1 100%}
     .my-btn{flex:1 1 auto}
   }
+  @media (max-width:560px){
+    .kpi-grid{grid-template-columns:1fr}
+    .topbar-dl{font-size:.82rem;padding:8px 10px}
+  }
   @media (max-width:480px){
     .wrap{padding:0 10px 44px}
-    .hero{margin:0 -10px;padding:22px 14px 70px;border-radius:0 0 24px 24px}
+    .hero{margin:0 -10px;padding:22px 14px 56px;border-radius:0 0 20px 20px}
     .emblem{width:72px;height:72px;border-radius:18px}
     .hero h1{font-size:1.45rem}
     .hero .sub{font-size:.95rem}
-    .hstat{padding:10px 11px}
-    .hstat b{font-size:1.35rem}
-    .overview{padding:18px 14px;margin-top:-44px}
+    .overview{padding:18px 14px;margin-top:-32px}
     .card{padding:16px 13px 13px}
     .card-top{gap:10px}
     .card h3{font-size:1.05rem}
@@ -249,7 +309,7 @@
     .topics li{padding:8px 9px;font-size:.88rem}
     .st{font-size:.68rem;padding:2px 7px}
     .timeline li{gap:10px}
-    .tdot{width:48px;height:48px;border-radius:15px}
+    .tdot{width:48px;height:48px;border-radius:14px}
     .tdot b{font-size:.95rem}
     .timeline::before{inset-inline-start:23px}
     .tcard{padding:10px 12px}
@@ -258,8 +318,49 @@
   }
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
+
 </head>
 <body>
+  <!-- DASHBOARD TOPBAR -->
+  <header class="topbar">
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="فتح قائمة المواد" aria-expanded="false">☰</button>
+    <a class="topbar-brand" href="#overview">
+      <span class="topbar-logo">الأواسي</span>
+      <span class="topbar-title">متابعة التقدم في المنهج <small>دفعة 99 · المستوى الرابع · كلية الطب</small></span>
+    </a>
+    <div class="topbar-actions">
+      <a href="#" class="dl-btn topbar-dl">⬇ تنزيل نسخة أوفلاين</a>
+    </div>
+  </header>
+  <div class="shell">
+    <!-- DASHBOARD SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="التنقل بين المواد">
+      <div class="side-head">
+        <span class="side-logo">الأواسي</span>
+        <span class="side-sub">الأمانة الأكاديمية · دفعة 99</span>
+      </div>
+      <nav class="side-nav">
+        <p class="side-label">الأقسام</p>
+        <a class="side-link" href="#overview">نظرة عامة</a>
+        <a class="side-link" href="#myPanel">متابعتي الشخصية</a>
+        <a class="side-link" href="#subjects">المواد الدراسية</a>
+        <a class="side-link" href="#timelineSec">آخر ما تمّ</a>
+        <p class="side-label">المواد · حسب التقدم</p>
+        <a class="side-link" href="#subj-eye"><span class="sl-row"><span class="sl-name">العيون</span><span class="sl-pct">42%</span></span><span class="sl-count">5 من 12 محاضرة</span><span class="sl-bar"><i style="width:42%"></i></span></a>
+        <a class="side-link" href="#subj-ent"><span class="sl-row"><span class="sl-name">الأنف والأذن والحنجرة</span><span class="sl-pct">38%</span></span><span class="sl-count">6 من 16 موضوعاً</span><span class="sl-bar"><i style="width:38%"></i></span></a>
+        <a class="side-link" href="#subj-rad"><span class="sl-row"><span class="sl-name">الأشعة</span><span class="sl-pct">30%</span></span><span class="sl-count">3 من 10 مواضيع</span><span class="sl-bar"><i style="width:30%"></i></span></a>
+        <a class="side-link" href="#subj-path"><span class="sl-row"><span class="sl-name">الباثولوجي</span><span class="sl-pct">28%</span></span><span class="sl-count">20 من 72 موضوعاً</span><span class="sl-bar"><i style="width:28%"></i></span></a>
+        <a class="side-link" href="#subj-comm"><span class="sl-row"><span class="sl-name">طب المجتمع</span><span class="sl-pct">27%</span></span><span class="sl-count">4 من 15 جلسة</span><span class="sl-bar"><i style="width:27%"></i></span></a>
+        <a class="side-link" href="#subj-for"><span class="sl-row"><span class="sl-name">الطب الشرعي والسموم</span><span class="sl-pct">0%</span></span><span class="sl-count">0 من 24 موضوعاً</span><span class="sl-bar"><i class="zero" style="width:0%"></i></span></a>
+        <a class="side-link" href="#subj-inf"><span class="sl-row"><span class="sl-name">الأمراض المعدية والمتوطنة</span><span class="sl-pct">0%</span></span><span class="sl-count">0 من 13 محاضرة</span><span class="sl-bar"><i class="zero" style="width:0%"></i></span></a>
+        <a class="side-link" href="#subj-psy"><span class="sl-row"><span class="sl-name">الطب النفسي</span><span class="sl-pct">0%</span></span><span class="sl-count">0 من 13 موضوعاً</span><span class="sl-bar"><i class="zero" style="width:0%"></i></span></a>
+        <a class="side-link" href="#subj-der"><span class="sl-row"><span class="sl-name">الجلدية</span><span class="sl-pct">0%</span></span><span class="sl-count">0 من 10 مواضيع</span><span class="sl-bar"><i class="zero" style="width:0%"></i></span></a>
+        <a class="side-link" href="#subj-eth"><span class="sl-row"><span class="sl-name">الأخلاقيات والمهنية</span><span class="sl-pct">0%</span></span><span class="sl-count">0 من 21 موضوعاً</span><span class="sl-bar"><i class="zero" style="width:0%"></i></span></a>
+      </nav>
+      <div class="side-foot">الأمانة الأكاديمية · دفعة 99<br>كلية الطب، جامعة الخرطوم</div>
+    </aside>
+    <div class="side-backdrop" id="sideBackdrop"></div>
+    <div class="shell-main">
 <div class="wrap">
 
   <!-- HERO -->
@@ -272,12 +373,6 @@
           <h1>متابعة التقدم في المنهج</h1>
         </div>
       </div>
-      <div class="hero-stats" aria-label="أرقام سريعة">
-        <div class="hstat"><b data-count="38">0</b><span>محاضرات / جلسات تمّت</span></div>
-        <div class="hstat"><b data-count="206">0</b><span>موضوعاً مدرجاً في الخطة</span></div>
-        <div class="hstat"><b data-count="10">0</b><span>مواد في المستوى الرابع</span></div>
-        <div class="hstat"><b data-count="5">0</b><span>مواد بدأ التدريس فيها</span></div>
-      </div>
       <div class="hero-meta">
         <span>🗓 آخر تحديث: الأحد 6 ديسمبر 2026</span>
         <span>آخر نشاط تدريسي: 6 ديسمبر</span>
@@ -288,7 +383,7 @@
   </div>
 
   <!-- OVERVIEW -->
-  <div class="overview reveal" aria-label="نظرة عامة">
+  <div class="overview reveal" id="overview" aria-label="نظرة عامة">
     <div class="ring-box">
       <div class="ring-wrap">
         <svg width="168" height="168" viewBox="0 0 168 168" role="img" aria-label="النسبة الإجمالية: 18 بالمئة">
@@ -312,8 +407,49 @@
     </div>
   </div>
 
+
+  <!-- KPI STAT CARDS -->
+  <section class="kpi-grid" aria-label="مؤشرات سريعة">
+    <div class="kpi-card kpi-main">
+      <div class="kpi-ic">📊</div>
+      <div class="kpi-body">
+        <b class="kpi-val">18%</b>
+        <span class="kpi-label">تقدم الدفعة الإجمالي</span>
+        <span class="kpi-sub">38 من 206 موضوعاً تمّ تدريسها</span>
+      </div>
+      <div class="kpi-foot"><i style="width:18%"></i></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-ic gold">🏆</div>
+      <div class="kpi-body">
+        <b class="kpi-val">42%</b>
+        <span class="kpi-label">المادة الأعلى تقدّماً</span>
+        <span class="kpi-sub">العيون — 5 من 12 محاضرة</span>
+      </div>
+      <div class="kpi-foot"><i style="width:42%"></i></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-ic">📚</div>
+      <div class="kpi-body">
+        <b class="kpi-val">10</b>
+        <span class="kpi-label">مواد المستوى الرابع</span>
+        <span class="kpi-sub">5 بدأت · 5 لم تبدأ بعد</span>
+      </div>
+      <div class="kpi-foot"><i style="width:50%"></i></div>
+    </div>
+    <div class="kpi-card kpi-mine">
+      <div class="kpi-ic green">🎯</div>
+      <div class="kpi-body">
+        <b class="kpi-val" id="kpiMyPct">0%</b>
+        <span class="kpi-label">تقدّمي الشخصي</span>
+        <span class="kpi-sub">أنجزت <b id="kpiMyDone">0</b> من 206 درساً</span>
+      </div>
+      <div class="kpi-foot"><i id="kpiMyBar" style="width:0%"></i></div>
+    </div>
+  </section>
+
   <!-- MY PERSONAL PROGRESS -->
-  <section class="my-panel" aria-label="متابعتي الشخصية">
+  <section class="my-panel" id="myPanel" aria-label="متابعتي الشخصية">
     <div class="my-head">
       <div>
         <h2>🎯 متابعتي الشخصية</h2>
@@ -349,12 +485,12 @@
     <button class="chip" data-filter="notstarted" aria-pressed="false">لم تبدأ بعد · 5</button>
   </div>
 
-  <div class="sec-title"><h2>المواد الدراسية</h2><span>اضغط على أي بطاقة لعرض كل مواضيعها — ما تمّ وما تبقّى</span></div>
+  <div class="sec-title" id="subjects"><h2>المواد الدراسية</h2><span>اضغط على أي بطاقة لعرض كل مواضيعها — ما تمّ وما تبقّى</span></div>
 
   <!-- SUBJECTS -->
   <div class="grid" id="grid">
 
-    <article class="card" data-status="started" data-name="الباثولوجي pathology" data-pct="28">
+    <article class="card" data-status="started" data-name="الباثولوجي pathology" data-pct="28" id="subj-path">
       <div class="card-top"><div class="mini"><svg width="74" height="74" viewBox="0 0 74 74"><circle class="mt" cx="37" cy="37" r="31" fill="none" stroke-width="7"/><circle class="mv" cx="37" cy="37" r="31" fill="none" stroke-width="7" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><b>28%</b></div>
       <div><h3><span class="subj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/></svg></span>الباثولوجي</h3><p class="en">Pathology — Semesters 7 &amp; 8</p></div></div>
       <div class="bar"><i data-w="28"></i></div>
@@ -571,7 +707,7 @@
       </div>
     </article>
 
-    <article class="card" data-status="started" data-name="طب المجتمع community medicine 404" data-pct="27">
+    <article class="card" data-status="started" data-name="طب المجتمع community medicine 404" data-pct="27" id="subj-comm">
       <div class="card-top"><div class="mini"><svg width="74" height="74" viewBox="0 0 74 74"><circle class="mt" cx="37" cy="37" r="31" fill="none" stroke-width="7"/><circle class="mv" cx="37" cy="37" r="31" fill="none" stroke-width="7" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><b>27%</b></div>
       <div><h3><span class="subj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>طب المجتمع</h3><p class="en">Community Medicine 404 — Semester 8</p></div></div>
       <div class="bar"><i data-w="27"></i></div>
@@ -609,7 +745,7 @@
       </div>
     </article>
 
-    <article class="card" data-status="started" data-name="الأنف والأذن والحنجرة ent" data-pct="38">
+    <article class="card" data-status="started" data-name="الأنف والأذن والحنجرة ent" data-pct="38" id="subj-ent">
       <div class="card-top"><div class="mini"><svg width="74" height="74" viewBox="0 0 74 74"><circle class="mt" cx="37" cy="37" r="31" fill="none" stroke-width="7"/><circle class="mv" cx="37" cy="37" r="31" fill="none" stroke-width="7" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><b>38%</b></div>
       <div><h3><span class="subj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm18 0h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-5Z"/><path d="M3 14v-2a9 9 0 0 1 18 0v2"/></svg></span>الأنف والأذن والحنجرة</h3><p class="en">ENT</p></div></div>
       <div class="bar"><i data-w="38"></i></div>
@@ -648,7 +784,7 @@
       </div>
     </article>
 
-    <article class="card" data-status="started" data-name="العيون الرمد ophthalmology" data-pct="42">
+    <article class="card" data-status="started" data-name="العيون الرمد ophthalmology" data-pct="42" id="subj-eye">
       <span class="top-badge">الأعلى تقدّماً ★</span>
       <div class="card-top"><div class="mini"><svg width="74" height="74" viewBox="0 0 74 74"><circle class="mt" cx="37" cy="37" r="31" fill="none" stroke-width="7"/><circle class="mv" cx="37" cy="37" r="31" fill="none" stroke-width="7" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><b>42%</b></div>
       <div><h3><span class="subj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>العيون</h3><p class="en">Ophthalmology</p></div></div>
@@ -684,7 +820,7 @@
       </div>
     </article>
 
-    <article class="card" data-status="started" data-name="الأشعة radiology" data-pct="30">
+    <article class="card" data-status="started" data-name="الأشعة radiology" data-pct="30" id="subj-rad">
       <div class="card-top"><div class="mini"><svg width="74" height="74" viewBox="0 0 74 74"><circle class="mt" cx="37" cy="37" r="31" fill="none" stroke-width="7"/><circle class="mv" cx="37" cy="37" r="31" fill="none" stroke-width="7" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><b>30%</b></div>
       <div><h3><span class="subj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></span>الأشعة</h3><p class="en">Radiology</p></div></div>
       <div class="bar"><i data-w="30"></i></div>
@@ -717,7 +853,7 @@
       </div>
     </article>
 
-    <article class="card is-zero" data-status="notstarted" data-name="الطب الشرعي والسموم forensic medicine toxicology" data-pct="0">
+    <article class="card is-zero" data-status="notstarted" data-name="الطب الشرعي والسموم forensic medicine toxicology" data-pct="0" id="subj-for">
       <div class="card-top"><div class="mini"><svg width="74" height="74" viewBox="0 0 74 74"><circle class="mt" cx="37" cy="37" r="31" fill="none" stroke-width="7"/><circle class="mv" cx="37" cy="37" r="31" fill="none" stroke-width="7" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><b>0%</b></div>
       <div><h3><span class="subj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M5 7l-2.5 6a3.5 3.5 0 0 0 5 0L5 7Zm14 0-2.5 6a3.5 3.5 0 0 0 5 0L19 7ZM8 21h8"/></svg></span>الطب الشرعي والسموم</h3><p class="en">Forensic Medicine &amp; Toxicology</p></div></div>
       <div class="bar"><i class="zero" data-w="0"></i></div>
@@ -796,7 +932,7 @@
       </div>
     </article>
 
-    <article class="card is-zero" data-status="notstarted" data-name="الأمراض المعدية والمتوطنة infectious endemic diseases" data-pct="0">
+    <article class="card is-zero" data-status="notstarted" data-name="الأمراض المعدية والمتوطنة infectious endemic diseases" data-pct="0" id="subj-inf">
       <div class="card-top"><div class="mini"><svg width="74" height="74" viewBox="0 0 74 74"><circle class="mt" cx="37" cy="37" r="31" fill="none" stroke-width="7"/><circle class="mv" cx="37" cy="37" r="31" fill="none" stroke-width="7" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><b>0%</b></div>
       <div><h3><span class="subj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/></svg></span>الأمراض المعدية والمتوطنة</h3><p class="en">Infectious &amp; Endemic Diseases</p></div></div>
       <div class="bar"><i class="zero" data-w="0"></i></div>
@@ -860,7 +996,7 @@
       </div>
     </article>
 
-    <article class="card is-zero" data-status="notstarted" data-name="الطب النفسي psychiatry" data-pct="0">
+    <article class="card is-zero" data-status="notstarted" data-name="الطب النفسي psychiatry" data-pct="0" id="subj-psy">
       <div class="card-top"><div class="mini"><svg width="74" height="74" viewBox="0 0 74 74"><circle class="mt" cx="37" cy="37" r="31" fill="none" stroke-width="7"/><circle class="mv" cx="37" cy="37" r="31" fill="none" stroke-width="7" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><b>0%</b></div>
       <div><h3><span class="subj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 2.1-1.4 3.4H9c0-1.3-.5-2.5-1.4-3.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7ZM9 22h6"/></svg></span>الطب النفسي</h3><p class="en">Psychiatry</p></div></div>
       <div class="bar"><i class="zero" data-w="0"></i></div>
@@ -893,7 +1029,7 @@
       </div>
     </article>
 
-    <article class="card is-zero" data-status="notstarted" data-name="الجلدية dermatology" data-pct="0">
+    <article class="card is-zero" data-status="notstarted" data-name="الجلدية dermatology" data-pct="0" id="subj-der">
       <div class="card-top"><div class="mini"><svg width="74" height="74" viewBox="0 0 74 74"><circle class="mt" cx="37" cy="37" r="31" fill="none" stroke-width="7"/><circle class="mv" cx="37" cy="37" r="31" fill="none" stroke-width="7" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><b>0%</b></div>
       <div><h3><span class="subj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="3" y="11" width="18" height="10" rx="2"/></svg></span>الجلدية</h3><p class="en">Dermatology</p></div></div>
       <div class="bar"><i class="zero" data-w="0"></i></div>
@@ -923,7 +1059,7 @@
       </div>
     </article>
 
-    <article class="card is-zero" data-status="notstarted" data-name="الأخلاقيات والمهنية professionalism medical ethics" data-pct="0">
+    <article class="card is-zero" data-status="notstarted" data-name="الأخلاقيات والمهنية professionalism medical ethics" data-pct="0" id="subj-eth">
       <div class="card-top"><div class="mini"><svg width="74" height="74" viewBox="0 0 74 74"><circle class="mt" cx="37" cy="37" r="31" fill="none" stroke-width="7"/><circle class="mv" cx="37" cy="37" r="31" fill="none" stroke-width="7" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><b>0%</b></div>
       <div><h3><span class="subj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></span>الأخلاقيات والمهنية</h3><p class="en">Professionalism &amp; Medical Ethics</p></div></div>
       <div class="bar"><i class="zero" data-w="0"></i></div>
@@ -968,7 +1104,7 @@
   <div class="no-results" id="noResults">لا توجد مادة مطابقة لبحثك — جرّب كلمة أخرى.</div>
 
   <!-- TIMELINE -->
-  <section aria-label="آخر ما تم">
+  <section id="timelineSec" aria-label="آخر ما تم">
     <div class="sec-title" style="margin-top:38px"><h2>آخر ما تمّ إنجازه</h2><span>بترتيب الأحدث — كما هو موثّق في شيت المتابعة وقناة الأكاديمية</span></div>
     <ul class="timeline">
       <li><div class="tdot"><div><b>6</b><span>ديسمبر</span></div></div><div class="tcard"><p>الباثولوجي — Inflammatory Bowel Disease + Tumors of Bowel + Malabsorption</p><small>د. محمد حيدر · ضمن شابتر GIT</small></div></li>
@@ -997,6 +1133,8 @@
     <span class="sig">الأمانة الأكاديمية — دفعة 99 · كلية الطب، جامعة الخرطوم · الأمين الأكاديمي: الجيلي عمر</span>
   </footer>
 </div>
+    </div><!-- /shell-main -->
+  </div><!-- /shell -->
 
 <script>
 (function(){
@@ -1321,6 +1459,35 @@
   }
   document.querySelectorAll('.dl-btn').forEach(function(el){
     el.addEventListener('click', function(e){ e.preventDefault(); downloadCopy(); });
+  });
+
+  // ---- dashboard additions: KPI personal card sync + collapsible sidebar ----
+  var kpiPct = document.getElementById('kpiMyPct'),
+      kpiDone = document.getElementById('kpiMyDone'),
+      kpiBar = document.getElementById('kpiMyBar');
+  function syncKpi(){
+    if(kpiPct && pctEl) kpiPct.textContent = pctEl.textContent;
+    if(kpiDone && doneEl) kpiDone.textContent = doneEl.textContent;
+    if(kpiBar && barEl) kpiBar.style.width = barEl.style.width;
+  }
+  if(window.MutationObserver && pctEl){
+    var kpiObs = new MutationObserver(syncKpi);
+    kpiObs.observe(pctEl, { childList: true, characterData: true, subtree: true });
+    if(doneEl) kpiObs.observe(doneEl, { childList: true, characterData: true, subtree: true });
+  }
+  syncKpi();
+  var navToggle = document.getElementById('navToggle'),
+      sideBackdrop = document.getElementById('sideBackdrop');
+  function setSide(open){
+    document.body.classList.toggle('side-open', open);
+    if(navToggle) navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  if(navToggle) navToggle.addEventListener('click', function(){
+    setSide(!document.body.classList.contains('side-open'));
+  });
+  if(sideBackdrop) sideBackdrop.addEventListener('click', function(){ setSide(false); });
+  document.querySelectorAll('.side-link').forEach(function(a){
+    a.addEventListener('click', function(){ setSide(false); });
   });
 })();
 </script>
