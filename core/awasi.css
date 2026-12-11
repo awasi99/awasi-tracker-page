@@ -1,0 +1,27 @@
+/*!
+ * Awasi brand kit v1 · design tokens for every Awasi app
+ * Colours: Awasi Quiz Web palette (the standard for all Awasi apps since 11 Dec 2026).
+ * Light: blue #2563eb on slate. Dark: amber #fbbf24 on deep navy, with dark text on amber.
+ * Logo tile blue #0D75B4. Arabic font IBM Plex Sans Arabic (Cairo as a fallback), Latin Inter.
+ */
+:root{
+  --aw-bg:#f8fafc; --aw-surface:#ffffff; --aw-surface2:#f1f5f9; --aw-ink:#0f172a; --aw-muted:#556275; --aw-line:#e2e8f0;
+  --aw-brand:#2563eb; --aw-brand-deep:#1e40af; --aw-brand-ink:#ffffff; --aw-accent:#3b82f6;
+  --aw-navy:#172554; --aw-navy2:#1e3a8a; --aw-logo:#0D75B4; --aw-gold:#fbbf24;
+  --aw-done:#047857; --aw-done-bg:#d1fae5; --aw-prog:#b45309; --aw-prog-bg:#fef3c7; --aw-todo:#556275; --aw-todo-bg:#f1f5f9;
+  --aw-atlas:#0f766e; --aw-quiz:#7c3aed;
+  --aw-radius:16px; --aw-radius-sm:10px;
+  --aw-shadow:0 1px 2px rgba(15,23,42,.05),0 4px 16px rgba(15,23,42,.06);
+  --aw-shadow-lg:0 18px 50px rgba(15,23,42,.16);
+  --aw-font:"IBM Plex Sans Arabic",Cairo,Inter,system-ui,"Segoe UI",Tahoma,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --aw-bg:#020617; --aw-surface:#0f172a; --aw-surface2:#1e293b; --aw-ink:#f8fafc; --aw-muted:#94a3b8; --aw-line:#1e293b;
+    --aw-brand:#fbbf24; --aw-brand-deep:#d97706; --aw-brand-ink:#020617; --aw-accent:#fcd34d;
+    --aw-done:#34d399; --aw-done-bg:#022c22; --aw-prog:#fcd34d; --aw-prog-bg:#451a03; --aw-todo:#94a3b8; --aw-todo-bg:#1e293b;
+    --aw-atlas:#5eead4; --aw-quiz:#c4b5fd;
+    --aw-shadow:0 4px 16px rgba(0,0,0,.35); --aw-shadow-lg:0 18px 50px rgba(0,0,0,.55);
+  }
+}
