@@ -1,3 +1,5 @@
+import type { Tabs } from 'expo-router';
+import type { ComponentProps } from 'react';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
@@ -11,14 +13,12 @@ const ICONS: Record<string, string> = {
 };
 const LABELS: Record<string, string> = { index: 'الرئيسية', subjects: 'المواد', me: 'تقدّمي' };
 
-// Minimal shape of what the tab navigator passes; kept local so the bar does
-// not depend on navigator internals.
-type Props = {
-  state: { index: number; routes: { key: string; name: string }[] };
-  navigation: { navigate: (name: string) => void; emit: (e: any) => any };
-};
+// Exactly what the tab navigator passes to a custom bar, taken from its own
+// types, so a change in the router shows up as a type error and not as the app
+// closing when a tab is pressed.
+export type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 
-export function TabBar({ state, navigation }: Props) {
+export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
   const { c } = useAwasi();
   const insets = useSafeAreaInsets();
   return (
@@ -42,8 +42,8 @@ export function TabBar({ state, navigation }: Props) {
             accessibilityState={{ selected: focused }}
             accessibilityLabel={LABELS[route.name] ?? route.name}
             onPress={() => {
-              const e = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-              if (!focused && !e?.defaultPrevented) navigation.navigate(route.name);
+              const e = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
+              if (!focused && !e.defaultPrevented) navigateToTab(route.key);
             }}
             style={{ flex: 1, alignItems: 'center', gap: 2 }}
           >
