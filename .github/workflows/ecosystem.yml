@@ -1,0 +1,24 @@
+name: Awasi ecosystem checks
+
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'core/**', 'hub/**', 'tests/**', '.github/workflows/ecosystem.yml']
+  pull_request:
+    paths: ['index.html', 'core/**', 'hub/**', 'tests/**', '.github/workflows/ecosystem.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  topics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Topic list reads cleanly (unique IDs, dates, atlas links)
+        run: node --test tests/ecosystem.test.mjs
+      - name: Summary
+        run: node core/tools/curriculum.mjs --summary
