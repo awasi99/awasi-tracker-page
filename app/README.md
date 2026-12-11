@@ -55,7 +55,7 @@ The code is the same for iOS and already bundles for it. To put it on iPhones yo
 
 ## App details
 
-- Name: متابعة المنهج
+- Name: Awasi Tracker
 - Android package and iOS bundle ID: `com.awasi99.tracker`
 - Link scheme: `awasitracker://`
 - The layout is right-to-left by hand (native RTL is switched off), so it looks the same whatever language the phone is set to.

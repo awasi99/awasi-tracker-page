@@ -28,7 +28,7 @@ export default function Home() {
         <Logo size={48} />
         <View style={{ flex: 1 }}>
           <AText size={12} weight="bold" tone="primary">الأمانة الأكاديمية للأواسي · دفعة 99</AText>
-          <AText size={22} weight="black">{name ? `أهلاً ${name}` : 'متابعة المنهج'}</AText>
+          <AText size={22} weight="black">{name ? `أهلاً ${name}` : 'Awasi Tracker'}</AText>
         </View>
       </View>
 
