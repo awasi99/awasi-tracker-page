@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Installs the APK on the emulator, opens the app, taps every bottom tab, opens a
 # subject and ticks a lesson, and fails if the app closes or stops responding.
-# Then adds two home screen widgets, checks they draw, and checks the ring on
-# the "my progress" widget changes after lessons are ticked in the app.
+# Then adds two home screen widgets, checks they draw, and checks the subjects
+# board changes after lessons are ticked in the app.
 # Prints the app's log either way, so a crash can be read in the job log.
 set -u
 PKG=com.awasi99.tracker
@@ -45,8 +45,13 @@ PY
   echo "Tapping '$1' at $b"
   adb shell input tap $b
 }
-# Like tap, but scrolls the screen up to 5 times to find the element.
+to_top() {
+  for _ in 1 2 3 4; do adb shell input swipe $((W / 2)) $((H * 3 / 10)) $((W / 2)) $((H * 4 / 5)) 200; done
+  sleep 1
+}
+# Like tap, but starts from the top of the screen and scrolls down to find the element.
 tap_scroll() {
+  to_top
   for _ in 1 2 3 4 5 6; do
     tap "$1" quiet && return 0
     adb shell input swipe $((W / 2)) $((H * 4 / 5)) $((W / 2)) $((H * 3 / 10)) 300
@@ -115,39 +120,46 @@ for w in MyProgress BatchProgress SubjectsBoard; do
 done
 
 added=0
+labels() { screen_texts "$1" > "$OUT/home-$1.txt"; cat "$OUT/home-$1.txt"; }
+go_home() { adb shell input keyevent KEYCODE_HOME; sleep 6; }
 if alive; then
   add_widget "تقدّمي" my
+  if [ "$added" -gt 0 ]; then
+    go_home
+    shot "home screen my progress widget"
+    labels my
+    grep -q "^تقدّمي " "$OUT/home-my.txt" || { echo "::error::The my progress widget did not draw"; fail=1; }
+    adb shell am start -W -n "$PKG/.MainActivity" >/dev/null; sleep 2
+  fi
+  before=$added
   add_widget "لوحة تقدّم المواد" board
 fi
-if [ "$added" -gt 0 ]; then
-  adb shell input keyevent KEYCODE_HOME
-  sleep 6
-  shot "home screen widgets"
-  screen_texts before > "$OUT/home-before.txt"
-  cat "$OUT/home-before.txt"
-  grep -q "^تقدّمي " "$OUT/home-before.txt" || { echo "::error::The my progress widget did not draw"; fail=1; }
-  if [ "$added" -gt 1 ]; then
-    grep -q "، الدفعة .*، أنا " "$OUT/home-before.txt" || { echo "::error::The subjects board widget did not draw"; fail=1; }
-  fi
-  pct_before=$(grep "^تقدّمي " "$OUT/home-before.txt" | head -1)
+if [ "$added" -gt "${before:-0}" ]; then
+  go_home
+  # The board is large, so the launcher may put it on its own page; the most
+  # recently added widget is the one on screen.
+  shot "home screen subjects board"
+  labels before
+  grep -q "، الدفعة .*، أنا " "$OUT/home-before.txt" || { echo "::error::The subjects board widget did not draw"; fail=1; }
+  rows_before=$(grep "، أنا " "$OUT/home-before.txt" | tr '\n' '|')
 
-  # Tick every lesson the batch has been taught, then check the widget changed.
+  # Tick every lesson the batch has been taught, then check the board changed.
   adb shell am start -W -n "$PKG/.MainActivity" >/dev/null
   sleep 3
   tap "تقدّمي" && sleep 3
   tap_scroll "~علّم كل ما تمّ تدريسه" && check "mark all taught" 3
-  adb shell input keyevent KEYCODE_HOME
-  sleep 6
-  shot "home screen widgets after ticks"
-  screen_texts after > "$OUT/home-after.txt"
-  pct_after=$(grep "^تقدّمي " "$OUT/home-after.txt" | head -1)
-  echo "My progress widget: before '$pct_before', after '$pct_after'"
-  if [ -z "$pct_after" ] || [ "$pct_after" = "$pct_before" ]; then
-    echo "::error::The my progress widget did not update after ticking lessons"; fail=1
+  go_home
+  shot "home screen subjects board after ticks"
+  labels after
+  rows_after=$(grep "، أنا " "$OUT/home-after.txt" | tr '\n' '|')
+  echo "Board before: $rows_before"
+  echo "Board after:  $rows_after"
+  if [ -z "$rows_after" ] || [ "$rows_after" = "$rows_before" ]; then
+    echo "::error::The subjects board did not update after ticking lessons"; fail=1
   fi
   crashes=$(adb logcat -d | grep -c "FATAL EXCEPTION" || true)
   if [ "$crashes" -gt 0 ]; then echo "::error::A crash was logged while the widgets drew"; fail=1; fi
-else
+elif [ "$added" -eq 0 ]; then
   echo "::warning::No widget could be added on this emulator, so only the registration was checked"
 fi
 echo "::endgroup::"
