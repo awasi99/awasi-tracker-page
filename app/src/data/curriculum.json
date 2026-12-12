@@ -1,0 +1,1642 @@
+{
+ "format": 1,
+ "updatedLabel": "آخر تحديث: الجمعة 11 ديسمبر 2026",
+ "sheetUrl": "https://docs.google.com/spreadsheets/d/1IIUW0gRoSxP3FpgYlVzSWbpbQ5_kP5vkTqGXC2S_Vp8/edit",
+ "totals": {
+  "lessons": 207,
+  "taught": 44
+ },
+ "subjects": [
+  {
+   "key": "path",
+   "nameAr": "الباثولوجي",
+   "nameEn": "Pathology — Semesters 7 & 8",
+   "status": "started",
+   "batchPct": 28,
+   "countsLine": "تمّت 20 من 72 موضوعاً مدرجاً — كلها في سمستر 7",
+   "badge": "جارية — اكتمل شابتر Tropical وجارٍ GIT",
+   "icon": "<path d=\"M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3\"/>",
+   "ongoing": [],
+   "groups": [
+    {
+     "title": "Tropical",
+     "section": "شابترات سمستر 7",
+     "topics": [
+      {
+       "id": "PATH-T1",
+       "title": "1. Malaria I",
+       "taught": true,
+       "note": null
+      },
+      {
+       "id": "PATH-T2",
+       "title": "2. Malaria II",
+       "taught": true,
+       "note": null
+      },
+      {
+       "id": "PATH-T3",
+       "title": "3. Typhoid fever",
+       "taught": true,
+       "note": null
+      },
+      {
+       "id": "PATH-T4",
+       "title": "4. Schistosomiasis I",
+       "taught": true,
+       "note": null
+      },
+      {
+       "id": "PATH-T5",
+       "title": "5. Schistosomiasis II",
+       "taught": true,
+       "note": null
+      },
+      {
+       "id": "PATH-T6",
+       "title": "6. Amoebiasis",
+       "taught": true,
+       "note": null
+      },
+      {
+       "id": "PATH-T7",
+       "title": "7. Syphilis I",
+       "taught": true,
+       "note": null
+      },
+      {
+       "id": "PATH-T8",
+       "title": "8. Syphilis II",
+       "taught": true,
+       "note": null
+      },
+      {
+       "id": "PATH-T9",
+       "title": "9. Tuberculosis I",
+       "taught": true,
+       "note": null
+      },
+      {
+       "id": "PATH-T10",
+       "title": "10. Tuberculosis II",
+       "taught": true,
+       "note": null
+      },
+      {
+       "id": "PATH-T11",
+       "title": "11. Leishmaniasis I",
+       "taught": true,
+       "note": null
+      },
+      {
+       "id": "PATH-T12",
+       "title": "12. Leishmaniasis II",
+       "taught": true,
+       "note": null
+      },
+      {
+       "id": "PATH-T13",
+       "title": "13. Leprosy",
+       "taught": true,
+       "note": null
+      }
+     ]
+    },
+    {
+     "title": "GIT",
+     "section": "شابترات سمستر 7",
+     "topics": [
+      {
+       "id": "PATH-G1",
+       "title": "1. Disease of salivary gland (Inflammation & tumors)",
+       "taught": true,
+       "note": "د. تسنيم — الأحد 8 نوفمبر 2026"
+      },
+      {
+       "id": "PATH-G2",
+       "title": "2. Disease of esophagus (inflammation & tumors)",
+       "taught": true,
+       "note": "د. تسنيم — الأحد 15 نوفمبر 2026"
+      },
+      {
+       "id": "PATH-G3",
+       "title": "3. Disease of stomach I (acute & chronic gastritis)",
+       "taught": true,
+       "note": "د. تسنيم — الأحد 22 نوفمبر 2026"
+      },
+      {
+       "id": "PATH-G4",
+       "title": "4. Disease of stomach II (peptic ulcer)",
+       "taught": true,
+       "note": "د. تسنيم — الأحد 22 نوفمبر 2026"
+      },
+      {
+       "id": "PATH-G5",
+       "title": "5. Disease of stomach III (Gastric neoplasms)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-G6",
+       "title": "6. Inflammatory bowel disease",
+       "taught": true,
+       "note": "د. محمد حيدر — الأحد 6 ديسمبر 2026"
+      },
+      {
+       "id": "PATH-G7",
+       "title": "7. Tumors of bowel",
+       "taught": true,
+       "note": "د. محمد حيدر — الأحد 6 ديسمبر 2026"
+      },
+      {
+       "id": "PATH-G8",
+       "title": "8. Malabsorption",
+       "taught": true,
+       "note": "د. محمد حيدر — الأحد 6 ديسمبر 2026"
+      },
+      {
+       "id": "PATH-G9",
+       "title": "9. Intestinal obstruction",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-G10",
+       "title": "11. Hepatitis I (Introduction)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-G11",
+       "title": "12. Hepatitis II (acute & chronic hepatitis)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-G12",
+       "title": "13. Liver cirrhosis",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-G13",
+       "title": "14. Portal hypertension",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-G14",
+       "title": "15. Tumors of liver",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-G15",
+       "title": "16. Disease of gallbladder (Acute & chronic cholecystitis + Gallbladder tumors)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-G16",
+       "title": "17. Disease of pancreas I (acute & chronic pancreatitis)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-G17",
+       "title": "18. Disease of pancreas II (Pancreatic neoplasm)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    },
+    {
+     "title": "CVS",
+     "section": "شابترات سمستر 7",
+     "topics": [
+      {
+       "id": "PATH-C1",
+       "title": "1. Blood vessels I (congenital hypertensive vascular disease & atherosclerosis)",
+       "taught": false,
+       "note": "تبدأ يناير 2027"
+      },
+      {
+       "id": "PATH-C2",
+       "title": "2. Blood vessels II (aneurysm & dissection)",
+       "taught": false,
+       "note": "تبدأ يناير 2027"
+      },
+      {
+       "id": "PATH-C3",
+       "title": "3. Blood vessels III (vasculitis & tumors)",
+       "taught": false,
+       "note": "تبدأ يناير 2027"
+      },
+      {
+       "id": "PATH-C4",
+       "title": "4. Hypertension",
+       "taught": false,
+       "note": "تبدأ يناير 2027"
+      },
+      {
+       "id": "PATH-C5",
+       "title": "5. Ischemic heart disease",
+       "taught": false,
+       "note": "تبدأ يناير 2027"
+      },
+      {
+       "id": "PATH-C6",
+       "title": "6. Heart failure",
+       "taught": false,
+       "note": "تبدأ يناير 2027"
+      },
+      {
+       "id": "PATH-C7",
+       "title": "7. Rheumatic fever",
+       "taught": false,
+       "note": "تبدأ يناير 2027"
+      },
+      {
+       "id": "PATH-C8",
+       "title": "8. Infective endocarditis",
+       "taught": false,
+       "note": "تبدأ يناير 2027"
+      },
+      {
+       "id": "PATH-C9",
+       "title": "9. Disease of cardiac muscles (Cardiomyopathy) & Pericardial disease (Pericarditis)",
+       "taught": false,
+       "note": "تبدأ يناير 2027"
+      }
+     ]
+    },
+    {
+     "title": "Renal System",
+     "section": "شابترات سمستر 8",
+     "topics": [
+      {
+       "id": "PATH-RENAL1",
+       "title": "1. Glomerulonephritis I-1",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-RENAL2",
+       "title": "2. Glomerulonephritis II-1",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-RENAL3",
+       "title": "3. Diseases Affecting Tubules and Interstitium",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-RENAL4",
+       "title": "4. Polycystic Kidney Disease",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-RENAL5",
+       "title": "5. Glomerulonephritis I",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-RENAL6",
+       "title": "6. Urinalysis",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-RENAL7",
+       "title": "7. Renal Manifestations of Systemic Diseases",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    },
+    {
+     "title": "Reproductive System",
+     "section": "شابترات سمستر 8",
+     "topics": [
+      {
+       "id": "PATH-REPRO1",
+       "title": "1. Female Genital Tract I",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-REPRO2",
+       "title": "2. Female Genital Tract II",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-REPRO3",
+       "title": "3. Female Genital Tract III",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-REPRO4",
+       "title": "4. Breast Pathology",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-REPRO5",
+       "title": "5. Male Genital System I",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-REPRO6",
+       "title": "6. Male genital system 2",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-REPRO7",
+       "title": "7. Prostate",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    },
+    {
+     "title": "Musculoskeletal System",
+     "section": "شابترات سمستر 8",
+     "topics": [
+      {
+       "id": "PATH-MSK1",
+       "title": "1. Bone Pathology",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-MSK2",
+       "title": "2. Muscular Disorders",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-MSK3",
+       "title": "3. Joint Diseases",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-MSK4",
+       "title": "4. Soft Tissue Tumors",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-MSK5",
+       "title": "5. Metabolic Disease of Bone",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-MSK6",
+       "title": "6. SLE & Rheumatoid Arthritis",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    },
+    {
+     "title": "Skin",
+     "section": "شابترات سمستر 8",
+     "topics": [
+      {
+       "id": "PATH-SKIN1",
+       "title": "1. Skin Disorders I",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-SKIN2",
+       "title": "2. Skin Disorders II",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-SKIN3",
+       "title": "3. Skin III",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    },
+    {
+     "title": "CNS",
+     "section": "شابترات سمستر 8",
+     "topics": [
+      {
+       "id": "PATH-CNS1",
+       "title": "1. introduction to neuropathology",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-CNS2",
+       "title": "2. Cerebrovascular diseases",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-CNS3",
+       "title": "3. CNS Infections",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-CNS4",
+       "title": "4. Neurodegenerative diseases",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-CNS5",
+       "title": "5. Demyelinating brain diseases",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-CNS6",
+       "title": "6. Tumors of CNS",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    },
+    {
+     "title": "Respiratory",
+     "section": "شابترات سمستر 8",
+     "topics": [
+      {
+       "id": "PATH-RESP1",
+       "title": "1. Pneumonia",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-RESP2",
+       "title": "2. Chronic Obstructive Pulmonary diseases",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-RESP3",
+       "title": "3. Interstitial Lung Diseases",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PATH-RESP4",
+       "title": "4. Tumors of Respiratoy system",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "comm",
+   "nameAr": "طب المجتمع",
+   "nameEn": "Community Medicine 404 — Semester 8",
+   "status": "started",
+   "batchPct": 33,
+   "countsLine": "تمّت 5 جلسات من 15 جلسة مخططة",
+   "badge": "جارية — كل ثلاثاء (محاضرة + عملي)",
+   "icon": "<path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/>",
+   "ongoing": [],
+   "groups": [
+    {
+     "title": null,
+     "section": null,
+     "topics": [
+      {
+       "id": "COMM-1",
+       "title": "Introduction to the course — Introduction to research methodology",
+       "taught": true,
+       "note": "الثلاثاء 10 نوفمبر 2026"
+      },
+      {
+       "id": "COMM-2",
+       "title": "Research proposal",
+       "taught": true,
+       "note": "د. الفاتح مالك — الثلاثاء 17 نوفمبر 2026"
+      },
+      {
+       "id": "COMM-3",
+       "title": "Selection of a topic for research — Research (problem) statement and justification",
+       "taught": true,
+       "note": "الثلاثاء 24 نوفمبر 2026"
+      },
+      {
+       "id": "COMM-4",
+       "title": "Stating the research question, objectives and hypothesis",
+       "taught": true,
+       "note": "الثلاثاء 1 ديسمبر 2026"
+      },
+      {
+       "id": "COMM-5",
+       "title": "Study methods and materials",
+       "taught": true,
+       "note": "الثلاثاء 8 ديسمبر 2026"
+      },
+      {
+       "id": "COMM-6",
+       "title": "Study population, sampling and sample size",
+       "taught": false,
+       "note": "الثلاثاء 15 ديسمبر 2026"
+      },
+      {
+       "id": "COMM-7",
+       "title": "Data collection methods (tools and techniques)",
+       "taught": false,
+       "note": "الثلاثاء 22 ديسمبر 2026"
+      },
+      {
+       "id": "COMM-8",
+       "title": "Data management and analysis",
+       "taught": false,
+       "note": "الثلاثاء 29 ديسمبر 2026"
+      },
+      {
+       "id": "COMM-9",
+       "title": "Research Ethics — Timeframe and budget",
+       "taught": false,
+       "note": "الثلاثاء 5 يناير 2027"
+      },
+      {
+       "id": "COMM-10",
+       "title": "Qualitative Research methods",
+       "taught": false,
+       "note": "الثلاثاء 12 يناير 2027"
+      },
+      {
+       "id": "COMM-11",
+       "title": "Evidence-based Medicine and Evidence-based Public Health / Translating research to policy",
+       "taught": false,
+       "note": "الثلاثاء 19 يناير 2027"
+      },
+      {
+       "id": "COMM-12",
+       "title": "Scientific writing: thesis, abstract and journal article",
+       "taught": false,
+       "note": "الثلاثاء 26 يناير 2027"
+      },
+      {
+       "id": "COMM-13",
+       "title": "Orientation about research in NCDs and communicable diseases",
+       "taught": false,
+       "note": "الثلاثاء 2 فبراير 2027"
+      },
+      {
+       "id": "COMM-14",
+       "title": "Critically appraising cohort study (Journal Club)",
+       "taught": false,
+       "note": "الثلاثاء 9 فبراير 2027"
+      },
+      {
+       "id": "COMM-15",
+       "title": "Critically appraising ecological study (Journal Club)",
+       "taught": false,
+       "note": "الثلاثاء 16 فبراير 2027"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ent",
+   "nameAr": "الأنف والأذن والحنجرة",
+   "nameEn": "ENT",
+   "status": "started",
+   "batchPct": 44,
+   "countsLine": "تمّت 7 من 16 موضوعاً مدرجاً",
+   "badge": "جارية",
+   "icon": "<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm18 0h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-5Z\"/><path d=\"M3 14v-2a9 9 0 0 1 18 0v2\"/>",
+   "ongoing": [],
+   "groups": [
+    {
+     "title": null,
+     "section": null,
+     "topics": [
+      {
+       "id": "ENT-1",
+       "title": "1. Epistaxis",
+       "taught": true,
+       "note": "د. أسامة محمد خالد — السبت 21 نوفمبر 2026"
+      },
+      {
+       "id": "ENT-2",
+       "title": "2. Management of adenotonsillar disease",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ENT-3",
+       "title": "3. Acute Otitis media ( including OME",
+       "taught": true,
+       "note": "د. نجاة عبد الله — الأحد 29 نوفمبر 2026"
+      },
+      {
+       "id": "ENT-4",
+       "title": "4. Chronic Otitis media",
+       "taught": true,
+       "note": "د. نجاة عبد الله — الأحد 29 نوفمبر 2026"
+      },
+      {
+       "id": "ENT-5",
+       "title": "5. Hearing loss management",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ENT-6",
+       "title": "6. Nasal allergy",
+       "taught": true,
+       "note": "مس ميساء — الجمعة 11 ديسمبر 2026"
+      },
+      {
+       "id": "ENT-7",
+       "title": "7. Rhinosinusitis",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ENT-8",
+       "title": "8. Diseases of the external ear",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ENT-9",
+       "title": "9. Nasosinus and Nasopharyngeal tumours",
+       "taught": true,
+       "note": "د. نازك الفاضل — الاثنين 23 نوفمبر 2026"
+      },
+      {
+       "id": "ENT-10",
+       "title": "10. Upper airway obstruction including laryngeal tumours",
+       "taught": true,
+       "note": "د. صديق كردمان — الأحد 15 نوفمبر 2026"
+      },
+      {
+       "id": "ENT-11",
+       "title": "11. Tracheostomy",
+       "taught": true,
+       "note": "د. صديق كردمان — الأحد 15 نوفمبر 2026"
+      },
+      {
+       "id": "ENT-12",
+       "title": "12. Salivary gland tumors",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ENT-13",
+       "title": "13. Paediatric airway from ENT perspective",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ENT-14",
+       "title": "14. ENT emergencies ( FBs in ENT )",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ENT-15",
+       "title": "15. Vertigo: Part 1",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ENT-16",
+       "title": "16. Vertigo: Part 2",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "eye",
+   "nameAr": "العيون",
+   "nameEn": "Ophthalmology",
+   "status": "started",
+   "batchPct": 42,
+   "countsLine": "تمّت 5 محاضرات من 12 محاضرة مدرجة",
+   "badge": "جارية",
+   "icon": "<path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+   "ongoing": [],
+   "groups": [
+    {
+     "title": null,
+     "section": null,
+     "topics": [
+      {
+       "id": "EYE-1",
+       "title": "1. Anatomy & Physiology of the Eye",
+       "taught": true,
+       "note": "د. أمل عون الشريف — الثلاثاء 10 نوفمبر 2026 (تقريبي)"
+      },
+      {
+       "id": "EYE-2",
+       "title": "2. Disorders of the Eyelid",
+       "taught": true,
+       "note": "د. أمل عون الشريف — الثلاثاء 17 نوفمبر 2026"
+      },
+      {
+       "id": "EYE-3",
+       "title": "3. Disorders of the Conjunctiva",
+       "taught": true,
+       "note": "الثلاثاء 17 نوفمبر 2026"
+      },
+      {
+       "id": "EYE-4",
+       "title": "4. Trachoma",
+       "taught": true,
+       "note": "د. أمل عون الشريف — الثلاثاء 1 ديسمبر 2026"
+      },
+      {
+       "id": "EYE-5",
+       "title": "5. Corneal Diseases",
+       "taught": true,
+       "note": "د. أمل عون الشريف — الثلاثاء 1 ديسمبر 2026"
+      },
+      {
+       "id": "EYE-6",
+       "title": "6. Uveitis",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "EYE-7",
+       "title": "7. Cataract & Causes of Blindness in Sudan",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "EYE-8",
+       "title": "8. Glaucoma",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "EYE-9",
+       "title": "9. Refractive Errors",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "EYE-10",
+       "title": "10. Diabetic Retinopathy",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "EYE-11",
+       "title": "11. Optic Nerve Diseases",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "EYE-12",
+       "title": "12. Diseases of the Orbit",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rad",
+   "nameAr": "الأشعة",
+   "nameEn": "Radiology",
+   "status": "started",
+   "batchPct": 50,
+   "countsLine": "تمّت 5 من 10 مواضيع مدرجة",
+   "badge": "جارية",
+   "icon": "<circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1\"/>",
+   "ongoing": [],
+   "groups": [
+    {
+     "title": null,
+     "section": null,
+     "topics": [
+      {
+       "id": "RAD-R1",
+       "title": "1. Introduction to Diagnostic Radiology",
+       "taught": true,
+       "note": "د. مصطفى — الأحد 22 نوفمبر 2026"
+      },
+      {
+       "id": "RAD-R2",
+       "title": "2. Introduction to Ultrasound",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "RAD-R3",
+       "title": "3. Introduction to Computed Tomography (CT)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "RAD-R4",
+       "title": "4. Introduction to Breast Imaging",
+       "taught": true,
+       "note": "د. ريان — الجمعة 11 ديسمبر 2026"
+      },
+      {
+       "id": "RAD-R5",
+       "title": "5. Introduction to MRI",
+       "taught": true,
+       "note": "د. مصطفى — الثلاثاء 24 نوفمبر 2026"
+      },
+      {
+       "id": "RAD-R6",
+       "title": "6. Emergency Radiology",
+       "taught": true,
+       "note": "د. مصطفى — الأحد 22 نوفمبر 2026"
+      },
+      {
+       "id": "RAD-R7",
+       "title": "7. Neuroradiology",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "RAD-R8",
+       "title": "8. Chest & CVS Radiology",
+       "taught": true,
+       "note": "د. ريان — الجمعة 11 ديسمبر 2026"
+      },
+      {
+       "id": "RAD-R9",
+       "title": "9. GIT, Hepatobiliary System & pancreas Imaging",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "RAD-R10",
+       "title": "10. Genitourinary System Radiology",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "for",
+   "nameAr": "الطب الشرعي والسموم",
+   "nameEn": "Forensic Medicine & Toxicology",
+   "status": "notstarted",
+   "batchPct": 0,
+   "countsLine": "تمّت 0 من 24 موضوعاً مدرجاً — جلسة المشرحة الأسبوعية جارية",
+   "badge": "جارية عملياً (المشرحة)",
+   "icon": "<path d=\"M12 3v18M5 7h14M5 7l-2.5 6a3.5 3.5 0 0 0 5 0L5 7Zm14 0-2.5 6a3.5 3.5 0 0 0 5 0L19 7ZM8 21h8\"/>",
+   "ongoing": [
+    {
+     "title": "المشرحة",
+     "note": "جلسة أسبوعية"
+    }
+   ],
+   "groups": [
+    {
+     "title": "Forensic Medicine",
+     "section": "أقسام المادة",
+     "topics": [
+      {
+       "id": "FOR-1",
+       "title": "1. introduction to forensic medicine",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "FOR-2",
+       "title": "2. asphyxia",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "FOR-3",
+       "title": "3. infannticode and child abuse",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "FOR-4",
+       "title": "4. thermal injuries",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "FOR-5",
+       "title": "5. wounds and their medico-legal importance",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "FOR-6",
+       "title": "6. firearm wounds",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "FOR-7",
+       "title": "7. head injuries 1",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "FOR-8",
+       "title": "8. head injuries 2",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "FOR-9",
+       "title": "9. road trafic injury",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "FOR-10",
+       "title": "10. sexual offences",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "FOR-11",
+       "title": "11. forenxic identity",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "FOR-12",
+       "title": "12. sudden natural death",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    },
+    {
+     "title": "Toxicology",
+     "section": "أقسام المادة",
+     "topics": [
+      {
+       "id": "TOX-1",
+       "title": "1. introduction to Toxicology",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "TOX-2",
+       "title": "2. heavy metal toxicity",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "TOX-3",
+       "title": "3. mercury",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "TOX-4",
+       "title": "4. cyanide",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "TOX-5",
+       "title": "5. drug abuseA",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "TOX-6",
+       "title": "6. pesticides",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "TOX-7",
+       "title": "7. asphyxicants",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "TOX-8",
+       "title": "8. alcohol",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "TOX-9",
+       "title": "9. acetaminophen-salicylates and NSAIDS 1&2 ,Benzodiazepines",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "TOX-10",
+       "title": "10. tricyclic and other cyclic antidepressants",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "TOX-11",
+       "title": "11. local anaesthetics",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "TOX-12",
+       "title": "12. histamine receptors antagonists",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "inf",
+   "nameAr": "الأمراض المعدية والمتوطنة",
+   "nameEn": "Infectious & Endemic Diseases",
+   "status": "started",
+   "batchPct": 14,
+   "countsLine": "تمّت 2 من 14 محاضرة مدرجة",
+   "badge": "جارية",
+   "icon": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19\"/>",
+   "ongoing": [],
+   "groups": [
+    {
+     "title": "Medicine",
+     "section": "أقسام المادة",
+     "topics": [
+      {
+       "id": "INF-M1",
+       "title": "1. Typhoid and paratyphoid fever",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "INF-M2",
+       "title": "2. Acute viral hepatitis",
+       "taught": true,
+       "note": "الأربعاء 9 ديسمبر 2026"
+      },
+      {
+       "id": "INF-M3",
+       "title": "3. Chronic viral hepatitis",
+       "taught": true,
+       "note": "الأربعاء 9 ديسمبر 2026"
+      },
+      {
+       "id": "INF-M4",
+       "title": "4. Urinary tract infection",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "INF-M5",
+       "title": "5. Infective endocarditis",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "INF-M6",
+       "title": "6. Diseases of the pericardium",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "INF-M7",
+       "title": "7. Tuberculosis",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "INF-M8",
+       "title": "8. Infectious diarrhea",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "INF-M9",
+       "title": "9. Bacterial meningitis",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    },
+    {
+     "title": "Pediatrics",
+     "section": "أقسام المادة",
+     "topics": [
+      {
+       "id": "INF-P1",
+       "title": "1. Microbial diarrhea",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "INF-P2",
+       "title": "2. Coma and CNS infections",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "INF-P3",
+       "title": "3. Neonatal sepsis",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "INF-P4",
+       "title": "4. Childhood TB",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "INF-P5",
+       "title": "5. GAS, acute rheumatic fever and rheumatic heart disease",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "psy",
+   "nameAr": "الطب النفسي",
+   "nameEn": "Psychiatry",
+   "status": "notstarted",
+   "batchPct": 0,
+   "countsLine": "تمّت 0 من 13 موضوعاً مدرجاً",
+   "badge": "لم تبدأ بعد",
+   "icon": "<path d=\"M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 2.1-1.4 3.4H9c0-1.3-.5-2.5-1.4-3.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7ZM9 22h6\"/>",
+   "ongoing": [],
+   "groups": [
+    {
+     "title": null,
+     "section": null,
+     "topics": [
+      {
+       "id": "PSY-1",
+       "title": "1. History taking & examination",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PSY-2",
+       "title": "2. Symptomatology in psychiatry",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PSY-3",
+       "title": "3. Psychotic disorders (Schizophrenia؛ Other psychotic disorders)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PSY-4",
+       "title": "4. Anxiety disorders (Generalized anxiety disorder؛ Panic disorder؛ Post traumatic stress disorder (PTSD)؛ Acute stress disorder (ASD)؛ Obsessive-compulsive disorder (OCD))",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PSY-5",
+       "title": "5. Mood disorders (Depression؛ Mania؛ Bipolar disorders)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PSY-6",
+       "title": "6. Personality disorders",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PSY-7",
+       "title": "7. Somatoform disorders",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PSY-8",
+       "title": "8. Suicide",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PSY-9",
+       "title": "9. Violent patients",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PSY-10",
+       "title": "10. Delirium disorder & dementia",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PSY-11",
+       "title": "11. Childhood psychiatry",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PSY-12",
+       "title": "12. Substance abuse related disorders",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "PSY-13",
+       "title": "13. Psychopharmacology",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "der",
+   "nameAr": "الجلدية",
+   "nameEn": "Dermatology",
+   "status": "notstarted",
+   "batchPct": 0,
+   "countsLine": "تمّت 0 من 10 مواضيع مدرجة",
+   "badge": "لم تبدأ بعد",
+   "icon": "<path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/><rect x=\"3\" y=\"11\" width=\"18\" height=\"10\" rx=\"2\"/>",
+   "ongoing": [],
+   "groups": [
+    {
+     "title": null,
+     "section": null,
+     "topics": [
+      {
+       "id": "DERM-1",
+       "title": "1. Skin anatomy & physiology, skin lesions terminology, and skin examination",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "DERM-2",
+       "title": "2. skin infections (bacterial, fungal, viral and infestations)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "DERM-3",
+       "title": "3. inflammatory skin diseases (eczema, acne & psoriasis)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "DERM-4",
+       "title": "4. Immunobullous diseases (pemphigus vulgaris & bullous pemphigoid)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "DERM-5",
+       "title": "5. connective tissue disease (cuatnous lupus disease /demalotysis",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "DERM-6",
+       "title": "6. Skin therapy (emollients, topical & oral corticosteroids, oral antibiotics, anti fungal treatment, antiviral drugs, antihistamines)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "DERM-7",
+       "title": "7. common important problems( leg ulcers, purpuric rashes, benign skin conditions)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "DERM-8",
+       "title": "8. skin tumors (BCC, SCC &MM)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "DERM-9",
+       "title": "9. Sexually transmitted diseases (syphilis, gonococcal and chlamydial infections)",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "DERM-10",
+       "title": "10. Skin emergencies",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "eth",
+   "nameAr": "الأخلاقيات والمهنية",
+   "nameEn": "Professionalism & Medical Ethics",
+   "status": "notstarted",
+   "batchPct": 0,
+   "countsLine": "تمّت 0 من 21 موضوعاً مدرجاً",
+   "badge": "لم تبدأ بعد",
+   "icon": "<path d=\"M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z\"/>",
+   "ongoing": [],
+   "groups": [
+    {
+     "title": null,
+     "section": null,
+     "topics": [
+      {
+       "id": "ETH-1",
+       "title": "1. Communication Skills in Surgical Practice",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-2",
+       "title": "2. Interdisciplinary Team Collaboration",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-3",
+       "title": "3. Historical Aspects and General Considerations",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-4",
+       "title": "4. Confedentiality",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-5",
+       "title": "5. Time management",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-6",
+       "title": "6. Consent",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-7",
+       "title": "7. Introduction to professionalism",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-8",
+       "title": "8. Ethics in Pediatrics",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-9",
+       "title": "9. Introduction to Communication",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-10",
+       "title": "10. Communication Skills in Pediatrics",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-11",
+       "title": "11. Ethics in Obstetrics and Gynaecology",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-12",
+       "title": "12. Consent 2",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-13",
+       "title": "13. Ethics in Obstetrics and Gynaecology 2",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-14",
+       "title": "14. Patients Safety",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-15",
+       "title": "15. Medical Errors",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-16",
+       "title": "16. Doctor Patient Interaction in Psychatric Patients",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-17",
+       "title": "17. Conflict of Interest",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-18",
+       "title": "18. Futility and End of Life",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-19",
+       "title": "19. Ethics in Research",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-20",
+       "title": "20. Ethics and Human Rights",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      },
+      {
+       "id": "ETH-21",
+       "title": "21. Ethics and Introduction to Bioethics",
+       "taught": false,
+       "note": "لم تُدرَّس بعد"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "day": 11,
+   "month": "ديسمبر",
+   "title": "الأشعة — Introduction to Breast Imaging + Chest & CVS Radiology",
+   "note": "د. ريان"
+  },
+  {
+   "day": 11,
+   "month": "ديسمبر",
+   "title": "ENT — Nasal allergy (Allergic rhinitis)",
+   "note": "مس ميساء"
+  },
+  {
+   "day": 9,
+   "month": "ديسمبر",
+   "title": "الأمراض المعدية — Acute viral hepatitis + Chronic viral hepatitis",
+   "note": "أول محاضرتين في المادة"
+  },
+  {
+   "day": 8,
+   "month": "ديسمبر",
+   "title": "طب المجتمع — Study methods and materials",
+   "note": "الجلسة الخامسة من منهج البحث"
+  },
+  {
+   "day": 6,
+   "month": "ديسمبر",
+   "title": "الباثولوجي — Inflammatory Bowel Disease + Tumors of Bowel + Malabsorption",
+   "note": "د. محمد حيدر · ضمن شابتر GIT"
+  },
+  {
+   "day": 1,
+   "month": "ديسمبر",
+   "title": "طب المجتمع — Stating the Research Question, Objectives and Hypothesis",
+   "note": "الجلسة الرابعة من منهج البحث"
+  },
+  {
+   "day": 1,
+   "month": "ديسمبر",
+   "title": "العيون — Trachoma",
+   "note": "د. أمل عون الشريف · رابع محاضرات العيون"
+  },
+  {
+   "day": 1,
+   "month": "ديسمبر",
+   "title": "العيون — Corneal Diseases",
+   "note": "د. أمل عون الشريف · خامس محاضرات العيون"
+  },
+  {
+   "day": 29,
+   "month": "نوفمبر",
+   "title": "ENT — Acute Otitis Media (including OME) + Chronic Otitis Media",
+   "note": "د. نجاة عبد الله"
+  },
+  {
+   "day": 24,
+   "month": "نوفمبر",
+   "title": "طب المجتمع — Selection of a Topic for Research",
+   "note": "محاضرة 08:15 · والعملي Writing the Introduction من 13:00–15:00"
+  },
+  {
+   "day": 24,
+   "month": "نوفمبر",
+   "title": "الأشعة — Introduction to MRI + Introduction to Interventional Radiology",
+   "note": "د. مصطفى"
+  },
+  {
+   "day": 23,
+   "month": "نوفمبر",
+   "title": "ENT — Nasosinus and Nasopharyngeal Tumours",
+   "note": "د. نازك الفاضل"
+  },
+  {
+   "day": 22,
+   "month": "نوفمبر",
+   "title": "الأشعة — Introduction + Emergency Radiology",
+   "note": "د. مصطفى"
+  },
+  {
+   "day": 22,
+   "month": "نوفمبر",
+   "title": "الباثولوجي — Disease of Stomach I + II (Gastritis & Peptic Ulcer)",
+   "note": "د. تسنيم · ضمن شابتر GIT"
+  },
+  {
+   "day": 21,
+   "month": "نوفمبر",
+   "title": "ENT — Epistaxis",
+   "note": "د. أسامة محمد خالد"
+  },
+  {
+   "day": 17,
+   "month": "نوفمبر",
+   "title": "طب المجتمع — Research Proposal",
+   "note": "د. الفاتح مالك · محاضرة، والعملي Writing Literature Review, Citation & Referencing في نفس الجلسة · أُرشفت المحاضرة في الهب"
+  },
+  {
+   "day": 17,
+   "month": "نوفمبر",
+   "title": "العيون — Disorders of Eyelid",
+   "note": "د. أمل عون الشريف"
+  },
+  {
+   "day": 17,
+   "month": "نوفمبر",
+   "title": "العيون — Disorders of Conjunctiva",
+   "note": "ثاني محاضرات العيون في نفس اليوم"
+  },
+  {
+   "day": 15,
+   "month": "نوفمبر",
+   "title": "الباثولوجي — Esophageal Diseases",
+   "note": "د. تسنيم · بداية قسم GIT"
+  },
+  {
+   "day": 15,
+   "month": "نوفمبر",
+   "title": "ENT — Upper Airway Obstruction + Tracheostomy",
+   "note": "مستر كردماني"
+  },
+  {
+   "day": 15,
+   "month": "نوفمبر",
+   "title": "الأشعة — Course Orientation",
+   "note": "د. عمر إبراهيم"
+  },
+  {
+   "day": 12,
+   "month": "نوفمبر",
+   "title": "ENT — Pharynx Virtual Clinical Round",
+   "note": "أ.د. هاشم ياغي"
+  }
+ ]
+}

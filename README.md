@@ -24,3 +24,7 @@ ID prefixes: `PATH-` (chapters T, G, C as in the atlas, then RENAL, REPRO, MSK, 
 Ticks are stored in the browser under `awasi99-my-progress-v2` as `{ v: 2, name, done: { "<ID>": 1 } }`.
 
 Older versions stored ticks by row position under `awasi99-my-progress-v1`. On first load the page converts them once, using the layout of the 9 Dec 2026 page, and leaves the old entry in place. When a student's Infectious Diseases ticks can only be explained as saved before the 9 Dec hepatitis split, the page asks them once whether to correct them.
+
+## Phone app
+
+`app/` is the native Android and iOS app for this tracker. It reads its lessons from this page, so editing `index.html` updates the app too. See [app/README.md](app/README.md).
