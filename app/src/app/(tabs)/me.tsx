@@ -7,6 +7,7 @@ import { Linking, TextInput, View } from 'react-native';
 import { ImportPreview } from '../../components/ImportPreview';
 import { InfCheckBanner } from '../../components/InfCheckBanner';
 import { Screen } from '../../components/Screen';
+import { WidgetsCard } from '../../components/WidgetsCard';
 import { AText, Button, Card, Chip, ProgressBar, ROW } from '../../components/ui';
 import { useCurriculum } from '../../data/CurriculumProvider';
 import { allTopics } from '../../data/curriculum';
@@ -83,6 +84,8 @@ export default function Me() {
         />
         {orphans ? <AText size={12} tone="muted">{orphans} علامة لدروس لم تعد في المنهج — محفوظة ولا تُحسب.</AText> : null}
       </Card>
+
+      <WidgetsCard />
 
       <Card style={{ gap: 10 }}>
         <AText weight="heavy">نقل تقدّمك من صفحة المتابعة</AText>

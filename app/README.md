@@ -30,6 +30,20 @@ To move progress from the website, press **📱 نقل تقدمي إلى الت�
 
 Each tick also keeps the time it changed (`stamps`), so progress can later sync with an Awasi Quiz Web account, with the newest change winning.
 
+## Home screen widgets (Android)
+
+Three widgets, in the Awasi colours (light or dark, following the phone):
+
+- **تقدّمي** (2×2): the student's own ring, with lessons done out of the total.
+- **تقدّم الدفعة** (2×2): lessons the batch has been taught (marked taught in `index.html`), with the student's own percent under it.
+- **لوحة تقدّم المواد** (4×3, scrolls): every subject with the batch's bar and the student's bar. A row opens that subject.
+
+Add one from the «تقدّمي» tab (the launcher asks to confirm), or by holding the home screen and picking Widgets. They redraw a moment after any tick, and once an hour Android redraws them; that hourly run also downloads the tracker page, so the batch's numbers move even when the app isn't opened.
+
+Code: `src/widgets/` (`summary.ts` works out the numbers, `AwasiWidgets.tsx` draws them, `taskHandler.tsx` runs in the background, `WidgetSync.tsx` redraws after changes). Built with [react-native-android-widget](https://github.com/sAleksovski/react-native-android-widget); the widget list is in `app.json` under its plugin, and `index.ts` registers the background task.
+
+iOS widgets need a WidgetKit extension. The planned route is Expo's `expo-widgets` (SwiftUI layouts written with Expo UI), sharing the numbers through an App Group, built with EAS on an Apple Developer account.
+
 ## Running and checking
 
 ```sh

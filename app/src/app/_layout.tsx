@@ -7,6 +7,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { CurriculumProvider } from '../data/CurriculumProvider';
 import { ProgressProvider, useProgress } from '../progress/ProgressProvider';
 import { AwasiThemeProvider, useAwasi } from '../theme/ThemeProvider';
+import { WidgetSync } from '../widgets/WidgetSync';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -38,6 +39,7 @@ export default function RootLayout() {
         <CurriculumProvider>
           <ProgressProvider>
             <Shell />
+            <WidgetSync />
           </ProgressProvider>
         </CurriculumProvider>
       </AwasiThemeProvider>

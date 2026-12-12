@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Installs the APK on the emulator, opens the app, taps every bottom tab, opens a
 # subject and ticks a lesson, and fails if the app closes or stops responding.
+# Then adds two home screen widgets, checks they draw, and checks the ring on
+# the "my progress" widget changes after lessons are ticked in the app.
 # Prints the app's log either way, so a crash can be read in the job log.
 set -u
 PKG=com.awasi99.tracker
@@ -33,11 +35,48 @@ for node in re.findall(r'<node [^>]*>', xml):
 PY
 )
   if [ -z "$b" ]; then
-    if [ "${2:-}" = optional ]; then echo "Skipping, '$1' is not on screen"; else echo "::error::Could not find '$1' on screen"; fail=1; fi
+    if [ "${2:-}" = quiet ]; then :; elif [ "${2:-}" = optional ]; then echo "Skipping, '$1' is not on screen"; else echo "::error::Could not find '$1' on screen"; fail=1; fi
     return 1
   fi
   echo "Tapping '$1' at $b"
   adb shell input tap $b
+}
+# Like tap, but scrolls the screen up to 5 times to find the element.
+tap_scroll() {
+  for _ in 1 2 3 4 5 6; do
+    tap "$1" quiet && return 0
+    adb shell input swipe 540 1700 540 700 300
+    sleep 1
+  done
+  echo "::error::Could not find '$1' on screen, even after scrolling"; fail=1; return 1
+}
+# Prints every text on screen (home screen widgets included), one per line.
+screen_texts() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb shell cat /sdcard/ui.xml > "$OUT/ui-$1.xml"
+  python3 - "$OUT/ui-$1.xml" <<'PY'
+import re, sys, html
+xml = open(sys.argv[1], encoding='utf-8').read()
+for t in re.findall(r' text="([^"]*)"', xml):
+    if t.strip():
+        print(html.unescape(t))
+PY
+}
+# Adds one widget with the button on the "my progress" tab and the launcher's prompt.
+add_widget() {
+  tap "تقدّمي" && sleep 3
+  tap_scroll "أضف «$1»" || return 1
+  sleep 3
+  shot "pin prompt $1"
+  if tap "~Add" optional || tap "~ADD" optional; then
+    sleep 3
+    added=$((added + 1))
+  else
+    echo "::warning::The launcher showed no add prompt for $1"
+    adb shell input keyevent KEYCODE_BACK
+  fi
+  adb shell am start -W -n "$PKG/.MainActivity" >/dev/null
+  sleep 2
 }
 check() {
   sleep "${2:-4}"
@@ -60,6 +99,51 @@ if alive; then
   alive && tap "~علّم" optional && check "tick a lesson" 3
   alive && adb shell input keyevent KEYCODE_BACK && check "back" 3
 fi
+
+echo "::group::Home screen widgets"
+providers=$(adb shell dumpsys appwidget | grep -o "$PKG/[A-Za-z0-9.]*widget\.[A-Za-z]*" | sort -u)
+echo "$providers"
+for w in MyProgress BatchProgress SubjectsBoard; do
+  echo "$providers" | grep -q "widget\.$w" || { echo "::error::Widget $w is not registered with Android"; fail=1; }
+done
+
+added=0
+if alive; then
+  add_widget "تقدّمي"
+  add_widget "لوحة تقدّم المواد"
+fi
+if [ "$added" -gt 0 ]; then
+  adb shell input keyevent KEYCODE_HOME
+  sleep 6
+  shot "home screen widgets"
+  screen_texts before > "$OUT/home-before.txt"
+  cat "$OUT/home-before.txt"
+  grep -q "تقدّمي\|تقدّم " "$OUT/home-before.txt" || { echo "::error::The my progress widget did not draw"; fail=1; }
+  if [ "$added" -gt 1 ]; then
+    grep -q "لوحة تقدّم المواد" "$OUT/home-before.txt" || { echo "::error::The subjects board widget did not draw"; fail=1; }
+  fi
+  pct_before=$(grep -E '^[0-9]+% ?$' "$OUT/home-before.txt" | tr '\n' ' ')
+
+  # Tick every lesson the batch has been taught, then check the widget changed.
+  adb shell am start -W -n "$PKG/.MainActivity" >/dev/null
+  sleep 3
+  tap "تقدّمي" && sleep 3
+  tap_scroll "~علّم كل ما تمّ تدريسه" && check "mark all taught" 3
+  adb shell input keyevent KEYCODE_HOME
+  sleep 6
+  shot "home screen widgets after ticks"
+  screen_texts after > "$OUT/home-after.txt"
+  pct_after=$(grep -E '^[0-9]+% ?$' "$OUT/home-after.txt" | tr '\n' ' ')
+  echo "Percentages on the widgets: before '$pct_before', after '$pct_after'"
+  if [ -z "$pct_after" ] || [ "$pct_after" = "$pct_before" ]; then
+    echo "::error::The my progress widget did not update after ticking lessons"; fail=1
+  fi
+  crashes=$(adb logcat -d | grep -c "FATAL EXCEPTION" || true)
+  if [ "$crashes" -gt 0 ]; then echo "::error::A crash was logged while the widgets drew"; fail=1; fi
+else
+  echo "::warning::No widget could be added on this emulator, so only the registration was checked"
+fi
+echo "::endgroup::"
 
 echo "::group::App log (React Native, crashes, ANRs)"
 adb logcat -d -v time | grep -E "ReactNativeJS|ReactNative|AndroidRuntime|FATAL|ANR|libc|DEBUG|$PKG|Hermes|Expo" | tail -400
