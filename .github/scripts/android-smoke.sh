@@ -10,6 +10,10 @@ OUT=smoke
 mkdir -p "$OUT"
 fail=0
 
+size=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1)
+W=${size%x*}; H=${size#*x}
+echo "Screen: ${W}x${H}"
+
 APK=$(ls apk/*.apk | head -1)
 adb install -r "$APK"
 adb logcat -c
@@ -45,19 +49,20 @@ PY
 tap_scroll() {
   for _ in 1 2 3 4 5 6; do
     tap "$1" quiet && return 0
-    adb shell input swipe 540 1700 540 700 300
+    adb shell input swipe $((W / 2)) $((H * 4 / 5)) $((W / 2)) $((H * 3 / 10)) 300
     sleep 1
   done
   echo "::error::Could not find '$1' on screen, even after scrolling"; fail=1; return 1
 }
-# Prints every text on screen (home screen widgets included), one per line.
+# The widgets are drawn as one picture each, so the launcher only exposes their
+# accessibility labels; this prints texts and labels, one per line.
 screen_texts() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb shell cat /sdcard/ui.xml > "$OUT/ui-$1.xml"
   python3 - "$OUT/ui-$1.xml" <<'PY'
 import re, sys, html
 xml = open(sys.argv[1], encoding='utf-8').read()
-for t in re.findall(r' text="([^"]*)"', xml):
+for t in re.findall(r' (?:text|content-desc)="([^"]*)"', xml):
     if t.strip():
         print(html.unescape(t))
 PY
@@ -68,9 +73,11 @@ add_widget() {
   tap_scroll "أضف «$1»" || return 1
   sleep 3
   shot "pin prompt $1"
+  screen_texts "prompt-$2" | head -20
   if tap "~Add" optional || tap "~ADD" optional; then
     sleep 3
     added=$((added + 1))
+    adb shell dumpsys appwidget | grep -B2 -A6 "$PKG" | grep -iE "id=|provider|host" | head -12
   else
     echo "::warning::The launcher showed no add prompt for $1"
     adb shell input keyevent KEYCODE_BACK
@@ -109,8 +116,8 @@ done
 
 added=0
 if alive; then
-  add_widget "تقدّمي"
-  add_widget "لوحة تقدّم المواد"
+  add_widget "تقدّمي" my
+  add_widget "لوحة تقدّم المواد" board
 fi
 if [ "$added" -gt 0 ]; then
   adb shell input keyevent KEYCODE_HOME
@@ -118,11 +125,11 @@ if [ "$added" -gt 0 ]; then
   shot "home screen widgets"
   screen_texts before > "$OUT/home-before.txt"
   cat "$OUT/home-before.txt"
-  grep -q "تقدّمي\|تقدّم " "$OUT/home-before.txt" || { echo "::error::The my progress widget did not draw"; fail=1; }
+  grep -q "^تقدّمي " "$OUT/home-before.txt" || { echo "::error::The my progress widget did not draw"; fail=1; }
   if [ "$added" -gt 1 ]; then
-    grep -q "لوحة تقدّم المواد" "$OUT/home-before.txt" || { echo "::error::The subjects board widget did not draw"; fail=1; }
+    grep -q "، الدفعة .*، أنا " "$OUT/home-before.txt" || { echo "::error::The subjects board widget did not draw"; fail=1; }
   fi
-  pct_before=$(grep -E '^[0-9]+% ?$' "$OUT/home-before.txt" | tr '\n' ' ')
+  pct_before=$(grep "^تقدّمي " "$OUT/home-before.txt" | head -1)
 
   # Tick every lesson the batch has been taught, then check the widget changed.
   adb shell am start -W -n "$PKG/.MainActivity" >/dev/null
@@ -133,8 +140,8 @@ if [ "$added" -gt 0 ]; then
   sleep 6
   shot "home screen widgets after ticks"
   screen_texts after > "$OUT/home-after.txt"
-  pct_after=$(grep -E '^[0-9]+% ?$' "$OUT/home-after.txt" | tr '\n' ' ')
-  echo "Percentages on the widgets: before '$pct_before', after '$pct_after'"
+  pct_after=$(grep "^تقدّمي " "$OUT/home-after.txt" | head -1)
+  echo "My progress widget: before '$pct_before', after '$pct_after'"
   if [ -z "$pct_after" ] || [ "$pct_after" = "$pct_before" ]; then
     echo "::error::The my progress widget did not update after ticking lessons"; fail=1
   fi
@@ -146,7 +153,7 @@ fi
 echo "::endgroup::"
 
 echo "::group::App log (React Native, crashes, ANRs)"
-adb logcat -d -v time | grep -E "ReactNativeJS|ReactNative|AndroidRuntime|FATAL|ANR|libc|DEBUG|$PKG|Hermes|Expo" | tail -400
+adb logcat -d -v time | grep -E "ReactNativeJS|ReactNative|AndroidRuntime|FATAL|ANR|libc|DEBUG|$PKG|Hermes|Expo|RNWidget|AndroidWidget|AppWidget|WM-|Headless" | tail -400
 echo "::endgroup::"
 adb logcat -d -v time > "$OUT/logcat.txt"
 exit $fail
