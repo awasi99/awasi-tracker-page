@@ -2,11 +2,12 @@ import { bundled, allTopics, validateCurriculum } from '../src/data/curriculum';
 import { merge, migrateV1, normalize, overallStats, resolveInfCheck, setMany, toggle, V1_IDS } from '../src/progress/model';
 
 describe('curriculum', () => {
-  it('bundled copy has 207 unique lessons, 41 taught', () => {
+  it('bundled copy has 207 unique lessons, and the taught count matches the page totals', () => {
     const t = allTopics(bundled);
     expect(t).toHaveLength(207);
     expect(new Set(t.map(x => x.id)).size).toBe(207);
-    expect(t.filter(x => x.taught)).toHaveLength(41);
+    expect(t.filter(x => x.taught)).toHaveLength(bundled.totals.taught);
+    expect(bundled.totals.taught).toBeGreaterThanOrEqual(41); // 41 on 9 Dec, only grows
     expect(validateCurriculum(JSON.parse(JSON.stringify(bundled)))).not.toBeNull();
   });
   it('rejects broken downloads', () => {
@@ -79,10 +80,11 @@ describe('ticks, merge and stats', () => {
     expect(Object.keys(m.done).sort()).toEqual(['EYE-1', 'EYE-3']);
     expect(m.name).toBe('A');
   });
-  it('mark all taught gives 41 of 207', () => {
+  it('mark all taught ticks every taught lesson', () => {
     let p = normalize({ v: 2, name: '', done: {} })!;
     p = setMany(p, allTopics(bundled).filter(t => t.taught).map(t => t.id), true);
     const st = overallStats(bundled, p);
-    expect(st).toMatchObject({ mine: 41, total: 207, taught: 41, taughtMine: 41, pct: 20 });
+    const n = bundled.totals.taught;
+    expect(st).toMatchObject({ mine: n, total: 207, taught: n, taughtMine: n, pct: Math.round((n / 207) * 100) });
   });
 });

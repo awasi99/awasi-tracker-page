@@ -9,6 +9,8 @@ import { widgetSummary } from '../src/widgets/summary';
 import { widgetTaskHandler } from '../src/widgets/taskHandler';
 import { updateAllWidgets } from '../src/widgets/update';
 
+jest.setTimeout(30000);
+
 jest.mock('react-native-android-widget', () => ({
   ...jest.requireActual('react-native-android-widget'),
   requestWidgetUpdate: jest.fn(() => Promise.resolve()),

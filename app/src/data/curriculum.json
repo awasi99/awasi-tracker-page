@@ -1,10 +1,10 @@
 {
  "format": 1,
- "updatedLabel": "آخر تحديث: الأحد 6 ديسمبر 2026",
+ "updatedLabel": "آخر تحديث: الجمعة 11 ديسمبر 2026",
  "sheetUrl": "https://docs.google.com/spreadsheets/d/1IIUW0gRoSxP3FpgYlVzSWbpbQ5_kP5vkTqGXC2S_Vp8/edit",
  "totals": {
   "lessons": 207,
-  "taught": 41
+  "taught": 44
  },
  "subjects": [
   {
@@ -620,8 +620,8 @@
    "nameAr": "الأنف والأذن والحنجرة",
    "nameEn": "ENT",
    "status": "started",
-   "batchPct": 38,
-   "countsLine": "تمّت 6 من 16 موضوعاً مدرجاً",
+   "batchPct": 44,
+   "countsLine": "تمّت 7 من 16 موضوعاً مدرجاً",
    "badge": "جارية",
    "icon": "<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm18 0h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-5Z\"/><path d=\"M3 14v-2a9 9 0 0 1 18 0v2\"/>",
    "ongoing": [],
@@ -663,8 +663,8 @@
       {
        "id": "ENT-6",
        "title": "6. Nasal allergy",
-       "taught": false,
-       "note": "لم تُدرَّس بعد"
+       "taught": true,
+       "note": "مس ميساء — الجمعة 11 ديسمبر 2026"
       },
       {
        "id": "ENT-7",
@@ -826,8 +826,8 @@
    "nameAr": "الأشعة",
    "nameEn": "Radiology",
    "status": "started",
-   "batchPct": 30,
-   "countsLine": "تمّت 3 من 10 مواضيع مدرجة",
+   "batchPct": 50,
+   "countsLine": "تمّت 5 من 10 مواضيع مدرجة",
    "badge": "جارية",
    "icon": "<circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1\"/>",
    "ongoing": [],
@@ -857,8 +857,8 @@
       {
        "id": "RAD-R4",
        "title": "4. Introduction to Breast Imaging",
-       "taught": false,
-       "note": "لم تُدرَّس بعد"
+       "taught": true,
+       "note": "د. ريان — الجمعة 11 ديسمبر 2026"
       },
       {
        "id": "RAD-R5",
@@ -881,8 +881,8 @@
       {
        "id": "RAD-R8",
        "title": "8. Chest & CVS Radiology",
-       "taught": false,
-       "note": "لم تُدرَّس بعد"
+       "taught": true,
+       "note": "د. ريان — الجمعة 11 ديسمبر 2026"
       },
       {
        "id": "RAD-R9",
@@ -1506,6 +1506,18 @@
   }
  ],
  "timeline": [
+  {
+   "day": 11,
+   "month": "ديسمبر",
+   "title": "الأشعة — Introduction to Breast Imaging + Chest & CVS Radiology",
+   "note": "د. ريان"
+  },
+  {
+   "day": 11,
+   "month": "ديسمبر",
+   "title": "ENT — Nasal allergy (Allergic rhinitis)",
+   "note": "مس ميساء"
+  },
   {
    "day": 9,
    "month": "ديسمبر",
